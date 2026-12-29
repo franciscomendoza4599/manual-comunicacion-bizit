@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BGenAI nuevo isologo v0.4</title>
+<meta name="claude:search" content="Documento de marca para el Directorio de BGenAI: desarrollo completo de cuatro conceptos de isologo (Desfase, Encastre, Desfase cuadrado y Base recta), con benchmark, variantes, construcción, escala, aplicaciones, evaluación y el personaje BGen por separado. Página oscura con acentos cian y lima. También: logo, isotipo, rebranding, manual de marca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cian:#0AB6BC; --lima:#B2F326; --indigo:#13131F; --noche:#131315; --negro:#0A0A0C;
+  --niebla:#E6E6F0; --blanco:#FFFFFF; --lavanda:#9898B8; --pizarra:#6A6A90;
+  --grad:linear-gradient(120deg,var(--cian) 0%,var(--lima) 100%);
+  --line:rgba(230,230,240,.10); --line2:rgba(230,230,240,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color-scheme:dark;overflow-x:clip;background:var(--noche);color:var(--niebla);font:400 16px/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Archivo Black",Arial Black,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(48px,7vw,104px);letter-spacing:-.035em}
+h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:22px}
+h3{font-size:26px;margin-bottom:12px}
+h4{font-size:18px;margin-bottom:8px;letter-spacing:-.01em}
+p{color:var(--lavanda);max-width:760px}
+p.lead{font-size:20px;color:var(--niebla);font-weight:500;max-width:860px}
+strong{color:var(--niebla);font-weight:700}
+.mono{font-family:"JetBrains Mono",Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lavanda)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+section{padding:120px 0;border-top:1px solid var(--line)}
+.sec-n{font-family:"JetBrains Mono",monospace;color:var(--cian);font-size:13px;letter-spacing:.12em;margin-bottom:18px;display:block}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g6{grid-template-columns:repeat(6,1fr)}
+@media(max-width:900px){.g2,.g3,.g4,.g6{grid-template-columns:1fr 1fr}.wrap{padding:0 20px}}
+.card{background:linear-gradient(180deg,#1c1c2a,#15151f);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card p{font-size:15px}
+.tag{display:inline-block;font:800 10.5px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;background:rgba(10,182,188,.14);color:var(--cian)}
+.tag.l{background:rgba(178,243,38,.14);color:var(--lima)}
+.tag.r{background:rgba(255,99,99,.14);color:#ff8a8a}
+.tag.g{background:rgba(230,230,240,.08);color:var(--lavanda)}
+.mt{margin-top:28px}.mt2{margin-top:56px}.mb{margin-bottom:28px}
+hr.f{border:0;height:2px;width:120px;background:var(--grad);margin:28px 0}
+.sym{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.tile{border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line)}
+.tile .mono{font-size:10.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:800 10.5px/1.2 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--lavanda);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line2)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--lavanda)}
+td:first-child{color:var(--niebla);font-weight:700;white-space:nowrap}
+.ok{color:var(--lima)} .no{color:#ff8a8a}
+/* portada */
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:44px 0 56px;border:0;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;right:-20vw;bottom:-30vw;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(10,182,188,.22),rgba(178,243,38,.10) 40%,transparent 70%);filter:blur(20px)}
+.cover .wrap{width:100%}
+.cover .row{display:flex;justify-content:space-between;align-items:center;position:relative}
+.cover-syms{display:flex;gap:28px;margin-top:56px;position:relative}
+.cover-syms .tile{width:150px;height:150px;background:rgba(19,19,31,.6)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* index */
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.toc a{display:flex;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);color:var(--niebla);text-decoration:none;font-weight:600;transition:color .2s}
+.toc a span{font-family:"JetBrains Mono";color:var(--pizarra);font-size:13px;padding-top:2px}
+.toc a:hover{color:var(--lima)}
+@media(max-width:900px){.toc{grid-template-columns:1fr}}
+/* bench */
+.bench td:nth-child(2){color:var(--niebla)}
+.pic{width:44px;height:44px;border-radius:10px;background:#1b1b27;display:flex;align-items:center;justify-content:center}
+.map{position:relative;aspect-ratio:1.55/1;background:#15151f;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.map .axis-x,.map .axis-y{position:absolute;background:var(--line2)}
+.map .axis-x{left:0;right:0;top:50%;height:1px}.map .axis-y{top:0;bottom:0;left:50%;width:1px}
+.map .lbl{position:absolute;font:500 11px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--pizarra)}
+.map .dot{position:absolute;transform:translate(-50%,50%);display:flex;align-items:center;gap:6px;font-size:12px;color:var(--lavanda);white-space:nowrap}
+.map .dot i{width:9px;height:9px;border-radius:50%;background:var(--lavanda);display:block;flex:none}
+.map .dot.me i{background:#ff8a8a;box-shadow:0 0 0 4px rgba(255,138,138,.2)}
+.map .dot.me{color:#ff8a8a;font-weight:700}
+.map .white{position:absolute;right:3%;top:5%;width:42%;height:38%;border:1.5px dashed var(--lima);border-radius:14px;background:rgba(178,243,38,.05)}
+.map .white b{position:absolute;left:14px;top:12px;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--lima)}
+.sat{height:6px;border-radius:3px;background:#262636;overflow:hidden;margin-top:12px}.sat i{display:block;height:100%;background:#ff8a8a}
+/* concept */
+.concept-head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero-sym{aspect-ratio:1;border-radius:24px;background:#15151f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-sym .mono{position:absolute;left:18px;bottom:16px}
+.letter{font-family:"Archivo Black";font-size:120px;line-height:1;color:var(--pizarra);opacity:.35;position:absolute;right:22px;top:6px}
+@media(max-width:900px){.concept-head{grid-template-columns:1fr}}
+.iters{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.iter{border:1px solid var(--line);border-radius:18px;padding:22px;background:#15151f}
+.iter .box{height:190px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--noche);margin-bottom:16px}
+.iter p{font-size:14px}
+.iter.final{border-color:rgba(178,243,38,.45)}
+.constr{background:#0f0f14;border-radius:18px;border:1px solid var(--line);padding:22px;display:flex;align-items:center;justify-content:center}
+.notes li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--lavanda);display:flex;gap:12px}
+.notes li b{font-family:"JetBrains Mono";font-weight:500;color:var(--cian);font-size:12px;min-width:26px;padding-top:2px}
+.sizes{display:flex;align-items:flex-end;gap:28px;padding:26px;border-radius:14px}
+.sizes div{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bgs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.bgs .tile{aspect-ratio:1;padding:10px}
+@media(max-width:900px){.bgs{grid-template-columns:repeat(3,1fr)}}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.appi{width:96px;height:96px;border-radius:22%;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.lockup{display:flex;align-items:center;gap:.16em;font-family:"Archivo Black";letter-spacing:-.03em;line-height:1}
+.pros li{list-style:none;padding:8px 0 8px 22px;position:relative;font-size:14.5px;color:var(--lavanda)}
+.pros li:before{content:"";position:absolute;left:0;top:15px;width:10px;height:2px;background:var(--lima)}
+.cons li:before{background:#ff8a8a}
+.blur{filter:blur(3.2px)}
+.score{display:flex;gap:4px}.score i{width:16px;height:6px;border-radius:2px;background:#2a2a3a}.score i.on{background:var(--grad)}
+/* context */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{font:800 13px Inter;letter-spacing:.01em;padding:11px 18px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--niebla);cursor:pointer;transition:all .2s}
+.tabs button.on{background:var(--grad);color:var(--negro);border-color:transparent}
+.ctx{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+@media(max-width:900px){.ctx{grid-template-columns:1fr}}
+.browser{border-radius:14px;overflow:hidden;background:#e8e8ee;color:#222}
+.browser .tabbar{display:flex;gap:6px;padding:10px 10px 0;background:#d6d6de}
+.browser .tb{display:flex;align-items:center;gap:8px;background:#fff;border-radius:9px 9px 0 0;padding:8px 14px;font-size:12px;color:#333;width:220px}
+.browser .tb.off{background:transparent;color:#666;width:160px}
+.browser .nav{background:var(--noche);padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+.browser .nav span{font-size:12px;color:var(--lavanda);margin-left:18px}
+.browser .hero{background:var(--noche);padding:30px 22px 40px;color:var(--niebla)}
+.phone{border-radius:30px;background:linear-gradient(160deg,#1d2b3a,#2b1d3a);padding:26px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;align-content:start;min-height:360px;border:6px solid #000}
+.phone .ap{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:#fff}
+.phone .ap .ic{width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.14)}
+.wa{border-radius:14px;overflow:hidden;background:#0b141a;min-height:360px}
+.wa .hd{background:#1f2c34;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.wa .av{width:40px;height:40px;border-radius:50%;background:var(--indigo);display:flex;align-items:center;justify-content:center}
+.wa .msg{margin:12px 14px;padding:9px 12px;border-radius:9px;font-size:13px;max-width:78%;color:#e9edef}
+.wa .in{background:#202c33}.wa .out{background:#005c4b;margin-left:auto}
+.ig{display:flex;align-items:center;gap:18px;padding:22px;border-radius:14px;background:#000;margin-top:20px}
+.ig .ring{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.ig .ring div{width:100%;height:100%;border-radius:50%;background:var(--indigo);border:3px solid #000;display:flex;align-items:center;justify-content:center}
+/* matrix */
+.mx td{text-align:center;vertical-align:middle}.mx td:first-child{text-align:left}
+.mx th{text-align:center}.mx th:first-child{text-align:left}
+.mx tr.tot td{font:400 22px "Archivo Black";color:var(--niebla);border-bottom:0}
+.mx tr.tot td.win{color:var(--lima)}
+.dont .tile{aspect-ratio:1.2;position:relative;background:#15151f}
+.dont .tile:after{content:"";position:absolute;inset:14px;border-radius:8px;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(255,138,138,.7) 50%,transparent calc(50% + 1px))}
+.foot{padding:60px 0;color:var(--pizarra);font-size:13px;border-top:1px solid var(--line)}
+.ph{display:inline-block;border:1.5px dashed;border-radius:50%;opacity:.8;flex:none}
+.lockup-hero{background:radial-gradient(ellipse at 50% 120%,rgba(10,182,188,.10),transparent 60%),var(--noche);padding:clamp(56px,9vw,120px) 32px clamp(40px,6vw,72px);gap:clamp(28px,4vw,48px)}
+.lockup-hero .lockup{letter-spacing:-.035em}
+.ig .ring{flex:none}.browser .tb{white-space:nowrap;overflow:hidden}.bgrow{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}.bgst{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid>*,.bgrow>*,.bgst>*,.iters>*,.ctx>*,.concept-head>*,.apps>*{min-width:0}
+@keyframes parp{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.vivo .ojo{transform-box:fill-box;transform-origin:center;animation:parp 4s ease-in-out infinite}
+.mE .h1{animation:dA1 1.8s cubic-bezier(.6,0,.2,1) infinite alternate}.mE .h2{animation:dA2 1.8s cubic-bezier(.6,0,.2,1) infinite alternate}
+@keyframes dF{0%,18%{transform:translate(7.79px,-4.5px)}50%,100%{transform:translate(-7.79px,4.5px)}}
+.mF .h1{animation:dF 1.8s cubic-bezier(.6,0,.2,1) infinite alternate}
+.tscroll{overflow-x:auto}.mesarow{display:grid;grid-template-columns:170px repeat(3,1fr);gap:14px;align-items:stretch;margin-bottom:14px}
+@media(max-width:1000px){.mesarow{grid-template-columns:repeat(3,1fr)}.mesarow>:first-child{grid-column:1/-1}}
+@media(max-width:700px){section{padding:72px 0}.g2,.g3,.iters,.bgrow,#bgenChat{grid-template-columns:minmax(0,1fr)}.mesarow{grid-template-columns:minmax(0,1fr)}.cover-syms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cover-syms .tile{width:auto}.cover .row{flex-wrap:wrap;gap:16px}.apps{grid-template-columns:1fr 1fr}.sizes{gap:14px;padding:18px;flex-wrap:wrap}.lockup-hero .lockup{font-size:44px!important}.card{padding:20px}#families,#bgenAll{grid-template-columns:minmax(0,1fr)}.bgs{grid-template-columns:repeat(3,minmax(0,1fr))}.bgs .tile{min-width:0}.apps .lockup{font-size:24px!important}.apps .tile{padding:16px 8px}.browser .nav>div:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* motion */
+@keyframes dA1{0%,18%{transform:translate(0,-3px)}50%,100%{transform:translate(-11px,0)}}
+@keyframes dA2{0%,18%{transform:translate(0,3px)}50%,100%{transform:translate(11px,0)}}
+.mA .h1{animation:dA1 1.6s cubic-bezier(.6,0,.2,1) infinite alternate}
+.mA .h2{animation:dA2 1.6s cubic-bezier(.6,0,.2,1) infinite alternate}
+@keyframes ballB{0%,10%{transform:translate(-46px,46px) scale(.3);opacity:0}45%{transform:translate(5px,-5px);opacity:1}60%,100%{transform:none;opacity:1}}
+@keyframes rampB{0%,8%{transform:scale(.92)}20%,100%{transform:none}}
+.mB .ball{transform-box:fill-box;transform-origin:center;animation:ballB 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+.mB .ramp{transform-origin:20px 108px;animation:rampB 2.4s ease-out infinite}
+@keyframes barC{0%,8%{opacity:.12}22%,100%{opacity:1}}
+.mC .bar{animation:barC 2.2s ease-out infinite}
+.mC .bar1{animation-delay:.18s}.mC .bar2{animation-delay:.36s}.mC .bar3{animation-delay:.54s}
+@keyframes spinD{0%{transform:rotate(0)}55%{transform:rotate(195deg)}72%,100%{transform:rotate(180deg)}}
+@keyframes pieceD{0%,15%{transform:translate(-9px,9px)}35%{transform:translate(-10.5px,10.5px)}60%,100%{transform:none}}
+.mD .piece{animation:pieceD 1.8s cubic-bezier(.5,0,.2,1) infinite alternate}
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<section class="cover">
+  <div class="wrap row">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAuMDAgMC4wMCA3ODIuNDQgMTE2LjkyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJHZW5BSSIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVHBrT1RjNFptWXpaaTAyTURkaUxUUmlOVEl0WWpaaVppMDNZVE15Tnpka01EQTNZVEVBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YU5OZS9yNEJnNmZZNlI2RndOL0dqT2tBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG93TjJNNU1EZGtNaTFpWm1RMExUUmhaR010WVdNeFlTMHlaRGsxTldWbU1tWmtZelpzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9MY1UwQXpFUnNsbWVwQk5LRklORU9RQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdncDloR0RsSjllYXE5SzRORHdYc2kzaWNHVk0vMzluNW8wb0ppY2xFN20xS2tabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUZ5bXJqK2RuNXA1aS9uRkRmUTdVaElBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk5BQUFBQUFBQUFBQUFBQUFBQUdSb1lYTm9XQ0QyNzFVSVlhMlFuS2pKenExYjhQRWxSOHl5enpIUDc0SnZlRzNHS1lSeHNtUnVZVzFsYm1wMWJXSm1JRzFoYm1sbVpYTjBhbVY0WTJ4MWMybHZibk9Cb21WemRHRnlkQmlvWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPbVE1TnpobVpqTm1MVFl3TjJJdE5HSTFNaTFpTm1KbUxUZGhNekkzTjJRd01EZGhNUzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPamd3TjJZMU5XRTVMVGd4WkRJdE5HRmxPQzFpWVRsakxUTm1Namd3Tm1FNFlXVXhZWEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ24yRVlPVW4xNXFyMHJnMFBCZXlMZUp3WlV6L2YyZm1qU2dtSnlVVHViVXFKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZzVobEZoNlhnc3ovZXpaU0t1K1pTNlFiS3VMMEI3bDk5Z25YTnlkRGVFc3VpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdneWNkT2c4Q1ZuNVdiSUgvNnJ5SVNYSTlOV0J3QnNRWEVFcEUrdmNyV0xEeDBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUpRbThCT3BXR2pZS1BsZlJDbEFUZXYzVzFRZGwwVkhyVmJUWEMzTE9idFh4Sjh0dk81aklGeElJeFFHdjN6dDVVT1RDNkdnd3YxQUovUzVsM1ZsVzlrPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjx0aXRsZT5CR2VuQUk8L3RpdGxlPjxwYXRoIGZpbGw9IiNFNkU2RjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zLjcxIC02LjU0KSIgZD0iTTgzLjEyLDYuODggTDgyLjk3LDYuODEgTDgyLjg2LDYuNzQgTDgyLjc5LDYuNzIgTDgyLjcyLDYuNjggTDgyLjU0LDYuNjQgTDgyLjQsNi41OSBMODIuMzQsNi41OCBMODIuMjgsNi41NyBMODIuMDcsNi41NiBMODEuOTIsNi41NCBMNDYuMDgsNi41NCBMNDUuNiw2LjU5IEw0NS4xNCw2Ljc0IEw0NC43Myw2Ljk4IEwxNS43MywyOC4wNSBMMTUuNjYsMjguMTEgTDE1LjU5LDI4LjE2IEwxNS40NywyOC4yOCBMMTUuMzcsMjguMzcgTDE1LjMzLDI4LjQzIEwxNS4yNywyOC40OSBMMTUuMTcsMjguNjQgTDE1LjA5LDI4Ljc2IEwxNS4wNiwyOC44MSBMMTUuMDMsMjguODcgTDE0Ljk2LDI5LjA2IEwxNC44OSwyOS4yIEwzLjgxLDYzLjI5IEwzLjcxLDYzLjc2IEwzLjcxLDY0LjI0IEwzLjgxLDY0LjcxIEwxNC44OSw5OC44IEwxNC45Myw5OC44OCBMMTQuOTYsOTguOTcgTDE1LjAzLDk5LjEyIEwxNS4wOSw5OS4yNCBMMTUuMTMsOTkuMyBMMTUuMTcsOTkuMzcgTDE1LjI4LDk5LjUxIEwxNS4zNyw5OS42MyBMMTUuNDEsOTkuNjcgTDE1LjQ1LDk5LjcyIEwxNS42MSw5OS44NSBMMTUuNzMsOTkuOTUgTDQ0LjczLDEyMS4wMiBMNDUuMTQsMTIxLjI2IEw0NS42LDEyMS40MSBMNDYuMDgsMTIxLjQ2IEw4MS45MiwxMjEuNDYgTDgyLjAxLDEyMS40NSBMODIuMSwxMjEuNDUgTDgyLjI2LDEyMS40MiBMODIuNCwxMjEuNDEgTDgyLjQ3LDEyMS4zOSBMODIuNTQsMTIxLjM3IEw4Mi43MiwxMjEuMzEgTDgyLjg2LDEyMS4yNiBMODIuOTEsMTIxLjIzIEw4Mi45NiwxMjEuMjEgTDgzLjE0LDEyMS4xIEw4My4yNywxMjEuMDIgTDExMi4yNyw5OS45NSBMMTEyLjYzLDk5LjYzIEwxMTIuOTEsOTkuMjQgTDExMy4xMSw5OC44IEwxMjQuMTksNjQuNzEgTDEyNC4yMSw2NC42MyBMMTI0LjI0LDY0LjU0IEwxMjQuMjYsNjQuMzcgTDEyNC4yOSw2NC4yNCBMMTI0LjI5LDY0LjE3IEwxMjQuMyw2NC4wOSBMMTI0LjI5LDYzLjkxIEwxMjQuMjksNjMuNzYgTDEyNC4yOCw2My43IEwxMjQuMjcsNjMuNjQgTDEyNC4yMiw2My40NCBMMTI0LjE5LDYzLjI5IEwxMTMuMTEsMjkuMiBMMTEyLjkxLDI4Ljc2IEwxMTIuNjMsMjguMzcgTDExMi4yNywyOC4wNSBMODMuMjcsNi45OCBMODMuMiw2Ljk0Wk00Mi42MywzNC41NSBMNDIuMjcsMzQuODcgTDQxLjk5LDM1LjI2IEw0MS43OSwzNS43IEw0MS42OSwzNi4xNyBMNDEuNjksMzYuNjUgTDQxLjc5LDM3LjEyIEw0OS40NSw2MC42OSBMNTMuMiw3Mi4yMiBMMzMuMjQsNzIuMjIgTDE5Ljc4LDMwLjc5IEw0Ni44MywxMS4xNCBMNzQuODQsMTEuMTRaTTQ2LjY4LDM3LjI5IEw4MS45MiwxMS42OCBMMTA4Ljk2LDMxLjMzIEwxMTcuNjIsNTcuOTggTDg1LjQsMzQuNTcgTDg0Ljk5LDM0LjMzIEw4NC41MywzNC4xOCBMODQuMDUsMzQuMTMgTDgzLjU3LDM0LjE4IEw4My4xMSwzNC4zMyBMODIuNywzNC41NyBMNjIuNjUsNDkuMTQgTDUyLjg1LDU2LjI2Wk04NC4wNSwzOS4yNyBMMTE5LjMsNjQuODggTDEwOC45Niw5Ni42NyBMODYuMywxMTMuMTQgTDk4LjYxLDc1LjI2IEw5OC43MSw3NC43OSBMOTguNzEsNzQuMzEgTDk4LjYxLDczLjg0IEw5OC40MSw3My40IEw5OC4xMyw3My4wMSBMOTcuNzcsNzIuNjkgTDc3LjcxLDU4LjEyIEw2Ny45MSw1MVpNMjkuMzgsNzUuMjMgTDI5LjU4LDc1LjY3IEwyOS44Niw3Ni4wNiBMMzAuMjIsNzYuMzggTDMwLjYzLDc2LjYyIEwzMS4wOSw3Ni43NyBMMzEuNTcsNzYuODIgTDU2LjM2LDc2LjgyIEw2OC40Nyw3Ni44MiBMNjIuMzEsOTUuNzkgTDE4Ljc1LDk1Ljc5IEw4LjQyLDY0IEwxNy4wOCwzNy4zNVpNNzcuNTcsNjMuNyBMOTMuNzIsNzUuNDMgTDgwLjI1LDExNi44NiBMNDYuODMsMTE2Ljg2IEwyNC4xNiwxMDAuMzkgTDYzLjk4LDEwMC4zOSBMNjQuNDYsMTAwLjM0IEw2NC45MiwxMDAuMTkgTDY1LjMzLDk5Ljk1IEw2NS42OSw5OS42MyBMNjUuOTcsOTkuMjQgTDY2LjE3LDk4LjggTDczLjgzLDc1LjIzIEw3My44Myw3NS4yMyBMNzMuODMsNzUuMjNaTTU4LjAzLDcyLjIyIEw1NC4zNCw2MC44NiBMNjQsNTMuODQgTDczLjY2LDYwLjg2IEw2OS45Nyw3Mi4yMloiLz48cGF0aCBmaWxsPSIjRTZFNkYwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzguNjggMTE0LjkyKSBzY2FsZSgyLjI2OTgpIHRyYW5zbGF0ZSgtNS40NSAwKSIgZD0iTTUzLjEzIC0zOC4xOVE1My4xMyAtMjguODUgNDQuNjcgLTI2LjQyVi0yNi4xM1E1NC4zMSAtMjMuOTIgNTQuMzEgLTEzLjQ3UTU0LjMxIC05LjQ5IDUyLjM2IC02LjQ0UTUwLjQxIC0zLjM5IDQ3LjAzIC0xLjY5UTQzLjY0IDAgMzkuNTkgMEg1LjQ1Vi01MC42M0gzOS4xNVE0Mi45OCAtNTAuNjMgNDYuMTggLTQ5LjA1UTQ5LjM4IC00Ny40NyA1MS4yNiAtNDQuNlE1My4xMyAtNDEuNzMgNTMuMTMgLTM4LjE5Wk0yMS43MSAtMzAuOTFIMzIuOVEzNC41MSAtMzAuOTEgMzUuNTggLTMyLjA1UTM2LjY1IC0zMy4xOSAzNi42NSAtMzQuODhWLTM1LjYyUTM2LjY1IC0zNy4yNCAzNS41NCAtMzguMzhRMzQuNDQgLTM5LjUyIDMyLjkgLTM5LjUySDIxLjcxWk0yMS43MSAtMTEuNzdIMzQuMDdRMzUuNjkgLTExLjc3IDM2Ljc2IC0xMi45MlEzNy44MyAtMTQuMDYgMzcuODMgLTE1Ljc1Vi0xNi40OFEzNy44MyAtMTguMTggMzYuNzYgLTE5LjMyUTM1LjY5IC0yMC40NiAzNC4wNyAtMjAuNDZIMjEuNzFaTTExMi40NSAtMzIuMzFIOTYuOTJROTYuOTIgLTM1LjQ3IDk0LjEyIC0zNy40MlE5MS4zMyAtMzkuMzcgODcuMzUgLTM5LjM3UTgxLjYxIC0zOS4zNyA3OC42NyAtMzYuMzJRNzUuNzMgLTMzLjI2IDc1LjczIC0yNy42N1YtMjIuOTZRNzUuNzMgLTE3LjM3IDc4LjY3IC0xNC4zMVE4MS42MSAtMTEuMjYgODcuMzUgLTExLjI2UTkxLjMzIC0xMS4yNiA5NC4xMiAtMTMuMTRROTYuOTIgLTE1LjAxIDk2LjkyIC0xNy45Nkg4NS40NFYtMjguMjZIMTEyLjQ1VjBIMTA0LjA2TDEwMi40NCAtNVE5NS41MiAwLjg4IDg0LjM0IDAuODhRNzEuNzUgMC44OCA2NS40MiAtNS43UTU5LjA5IC0xMi4yOSA1OS4wOSAtMjUuMzJRNTkuMDkgLTM4LjE5IDY2LjI3IC00NC44NVE3My40NCAtNTEuNTEgODYuNjkgLTUxLjUxUTkzLjk4IC01MS41MSA5OS43OSAtNDkuMzFRMTA1LjYgLTQ3LjEgMTA5LjAzIC00Mi43OVExMTIuNDUgLTM4LjQ5IDExMi40NSAtMzIuMzFaTTE2Mi4wNSAtMTkuNDNWLTE2LjkzSDEzMi45MVExMzIuOTEgLTEyLjczIDEzNC43OCAtMTAuNlExMzYuNjYgLTguNDYgMTQwLjcxIC04LjQ2UTE0NC4zOSAtOC40NiAxNDYuMTIgLTEwLjAxUTE0Ny44NSAtMTEuNTUgMTQ3Ljg1IC0xNC4xM0gxNjIuMDVRMTYyLjA1IC03LjA2IDE1Ni42OCAtMy4wOVExNTEuMyAwLjg4IDE0MSAwLjg4UTEzMC4xOCAwLjg4IDEyNC4yMiAtNC4xNlExMTguMjYgLTkuMiAxMTguMjYgLTE5LjQzUTExOC4yNiAtMjkuNDQgMTI0LjA4IC0zNC41OVExMjkuODkgLTM5Ljc0IDE0MC4xMiAtMzkuNzRRMTUwLjc5IC0zOS43NCAxNTYuNDIgLTM0Ljc0UTE2Mi4wNSAtMjkuNzMgMTYyLjA1IC0xOS40M1pNMTMyLjk4IC0yMy44NEgxNDcuMjZRMTQ3LjI2IC0yNi44NiAxNDUuNTMgLTI4LjYzUTE0My44IC0zMC4zOSAxNDAuNzEgLTMwLjM5UTEzMy43OSAtMzAuMzkgMTMyLjk4IC0yMy44NFpNMjA3Ljk3IC0yNS4xN1YwSDE5My4zM1YtMjMuNFExOTMuMzMgLTI1LjkgMTkyLjA0IC0yNy40MVExOTAuNzUgLTI4LjkyIDE4OC4zOSAtMjguOTJRMTg1LjY3IC0yOC45MiAxODMuOTggLTI3LjE2UTE4Mi4yOSAtMjUuMzkgMTgyLjI5IC0yMi44MVYwSDE2Ny42NFYtMzguODZIMTc5LjY0TDE4MC41OSAtMzIuOTdRMTgyLjg4IC0zNi4wNiAxODYuNTkgLTM3LjlRMTkwLjMxIC0zOS43NCAxOTQuNDMgLTM5Ljc0UTIwMS4yIC0zOS43NCAyMDQuNTkgLTM1Ljk5UTIwNy45NyAtMzIuMjMgMjA3Ljk3IC0yNS4xN1pNMjUwLjIxIDAgMjQ4LjA4IC03LjE0SDIzMC4zNEwyMjguMjEgMEgyMTEuNThMMjMwLjA1IC01MC42M0gyNDguOTZMMjY3LjQzIDBaTTIzMy43MyAtMTguNDdIMjQ0LjY5TDIzOS4zOSAtMzYuNUgyMzkuMVpNMjcyLjggMFYtNTAuNjNIMjg5LjA3VjBaIi8+PC9zdmc+Cg==" alt="" style="height:30px" onerror="this.style.display='none'">
+    <span class="mono">Desarrollo de concepto · v0.4 · Diciembre 2026 · Confidencial</span>
+  </div>
+  <div class="wrap" style="position:relative">
+    <span class="sec-n">NUEVO ISOLOGO · PRESENTACIÓN AL DIRECTORIO</span>
+    <h1>Un símbolo que<br>no <span class="grad-text">piensa</span>.<br>Que hace.</h1>
+    <p class="lead mt">Benchmark de 24 marcas de IA y tecnología, más de 60 bocetos de exploración y cuatro símbolos abstractos, sin letras: los dos elegidos de la v0.3 y dos nuevos. Cada uno con su desarrollo completo como logo y, aparte, con BGen, el personaje.</p>
+    <div class="cover-syms"><div class="tile"><span class="sym" data-s="a" data-z="92"></span></div><div class="tile"><span class="sym" data-s="d" data-z="92"></span></div><div class="tile"><span class="sym" data-s="e" data-z="92"></span></div><div class="tile"><span class="sym" data-s="f" data-z="92"></span></div></div>
+  </div>
+  <div class="wrap row"><span class="mono">BGenAI by Bizit Global</span><span class="mono">Equipo de Marca</span></div>
+</section>
+
+<!-- ============ ÍNDICE ============ -->
+<section style="padding-top:80px">
+  <div class="wrap">
+    <span class="sec-n">CONTENIDO</span>
+    <div class="toc"><a href="#s1"><span>01</span>Por qué cambiar</a><a href="#s2"><span>02</span>El brief del símbolo</a><a href="#s3"><span>03</span>Benchmark: 24 marcas</a><a href="#s4"><span>04</span>Mapa de posicionamiento</a><a href="#s5"><span>05</span>Familias y saturación</a><a href="#s6"><span>06</span>Lo que descartamos</a><a href="#s6b"><span>07</span>Por qué un símbolo y no una B</a><a href="#s7"><span>08</span>Exploración y color</a><a href="#cA"><span>09</span>Concepto A · Desfase</a><a href="#cD"><span>10</span>Concepto D · Encastre</a><a href="#cE"><span>11</span>Concepto E · Desfase cuadrado</a><a href="#cF"><span>12</span>Concepto F · Base recta</a><a href="#s11b"><span>13</span>Variantes en detalle</a><a href="#sBG"><span>14</span>BGen, el personaje</a><a href="#s12"><span>15</span>Los cuatro en contexto</a><a href="#s13"><span>16</span>Evaluación comparada</a><a href="#s17"><span>17</span>Próximos pasos</a></div>
+    <h3 class="mt2">Qué cambió desde la v0.3</h3>
+    <div class="grid g4 mt">
+      <div class="card"><span class="tag l">Siguen</span><h4 class="mt">A · Desfase y D · Encastre</h4><p>Los dos conceptos elegidos. Conservan su forma y suman una ronda nueva de variantes y una versión para tamaños chicos.</p></div>
+      <div class="card"><span class="tag">Nuevos</span><h4 class="mt">E · Desfase cuadrado y F · Base recta</h4><p>Las dos versiones cuadradas de A. Tienen el mismo desarrollo que los demás para poder compararlas en igualdad.</p></div>
+      <div class="card"><span class="tag g">No siguen</span><h4 class="mt">B · Impulso y C · Cadena</h4><p>Quedan documentados en la v0.3 y salen de esta ronda.</p></div>
+      <div class="card"><span class="tag g">Se separa</span><h4 class="mt">El logo y BGen</h4><p>El logo va sin ojos. El visor y los ojitos son de BGen, el personaje, que se muestra aparte en cada concepto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <div class="wrap">
+    <span class="sec-n">01 · DIAGNÓSTICO</span>
+    <h2>Por qué cambiar ahora</h2>
+    <p class="lead">El obturador fue un buen punto de partida, pero vive en la misma familia visual que el símbolo de ChatGPT. Para quien lo ve por primera vez, BGenAI parece «otro producto de OpenAI» o un clon. En una marca que está por invertir en IG, LinkedIn, SEO y GEO, eso es pagar para construir el reconocimiento de otro.</p>
+    <div class="grid g3 mt2">
+      <div class="card" style="text-align:center">
+        <div style="height:150px;display:flex;align-items:center;justify-content:center"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQuMjEgNy4wNCAxMTkuNTkgMTEzLjkyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJHZW5BSSIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG8wTjJSaVpHRXpOUzFrTldSa0xUUXhPRGt0T0dSall5MDRNMk5sTVRNeE5tRTNZemtBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUF0S2xnRFZHRWtib1RndjZML3ZNak1BQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRHBoT1dFeFl6UTBZeTB5TmpjMUxUUmlOVGN0WVRBME9DMWxOV0UxTkRSa05qZGxaalZzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9CNUVQaFBmY29MR04wZ29yZzZEWnJRQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdna2YrVGM5clhLNFhXUVNGUjU1WFNNdmpmRFBvZkozRnZhdmxodFRTTlNQcWtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUNvVjdvV08rZWthVWgrajJteGVxdXdBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk5BQUFBQUFBQUFBQUFBQUFBQUdSb1lYTm9XQ0FZSGpBT1dyZFgzdXBaUitrWkNIOGRQQmJLL1o2SlJ4YTE0QVRkT05IallXUnVZVzFsYm1wMWJXSm1JRzFoYm1sbVpYTjBhbVY0WTJ4MWMybHZibk9Cb21WemRHRnlkQmlvWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPalEzWkdKa1lUTTFMV1ExWkdRdE5ERTRPUzA0WkdOakxUZ3pZMlV4TXpFMllUZGpPUzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakZrWldNNU9HVmxMVFZtWlRZdE5EazBaQzA0TUdWaExXRmpabUZsWkRKaU56QTBZM0pqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ1IvNU56MnRjcmhkWkJJVkhubGRJeStOOE0raDhuY1c5cStXRzFOSTFJK3FKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ0hqbllHQ2xnSGpkQlVZWkY0VHIwT2tyYUdTQXVPTjNxbVdteTkxSnpuWHlpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnNDNCcTQwbDI4eENWOGtWOW12YjFVc0tKS2pucEFRc0FwSmkrdEppV3dtcDBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUJSYVhSVFJzUnl6b08yZjVrVThFWnIzZTZvclpNNC94NGp2VlNzOHo2L0hlU2IwVk9yZzdWbVNOdlllN2h3YmVBUldyYnY2eElXaksvQWtoOWw1ZSswPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjx0aXRsZT5CR2VuQUk8L3RpdGxlPjxwYXRoIGZpbGw9IiNFNkU2RjAiIGQ9Ik04Mi44Niw3LjMxIEw4Mi43NCw3LjI1IEw4Mi42NSw3LjIgTDgyLjYsNy4xOCBMODIuNTQsNy4xNSBMODIuNCw3LjExIEw4Mi4yOSw3LjA4IEw4Mi4yNSw3LjA3IEw4Mi4yLDcuMDYgTDgyLjA0LDcuMDUgTDgxLjkyLDcuMDQgTDQ2LjA4LDcuMDQgTDQ1LjcxLDcuMDggTDQ1LjM1LDcuMiBMNDUuMDIsNy4zOCBMMTYuMDIsMjguNDUgTDE1Ljk3LDI4LjUgTDE1LjkxLDI4LjU0IEwxNS44MiwyOC42MyBMMTUuNzQsMjguNzEgTDE1LjcxLDI4Ljc1IEwxNS42NywyOC44IEwxNS41OSwyOC45MiBMMTUuNTIsMjkuMDEgTDE1LjUsMjkuMDUgTDE1LjQ4LDI5LjA5IEwxNS40MiwyOS4yNCBMMTUuMzcsMjkuMzUgTDQuMjksNjMuNDQgTDQuMjEsNjMuODEgTDQuMjEsNjQuMTkgTDQuMjksNjQuNTYgTDE1LjM3LDk4LjY1IEwxNS40LDk4LjcxIEwxNS40Miw5OC43OCBMMTUuNDgsOTguODkgTDE1LjUyLDk4Ljk5IEwxNS41NSw5OS4wNCBMMTUuNTgsOTkuMDkgTDE1LjY3LDk5LjIgTDE1Ljc0LDk5LjI5IEwxNS43OCw5OS4zMiBMMTUuODEsOTkuMzYgTDE1LjkzLDk5LjQ3IEwxNi4wMiw5OS41NSBMNDUuMDIsMTIwLjYyIEw0NS4zNSwxMjAuOCBMNDUuNzEsMTIwLjkyIEw0Ni4wOCwxMjAuOTYgTDgxLjkyLDEyMC45NiBMODEuOTksMTIwLjk1IEw4Mi4wNiwxMjAuOTUgTDgyLjE5LDEyMC45MyBMODIuMjksMTIwLjkyIEw4Mi4zNSwxMjAuOSBMODIuNDEsMTIwLjg5IEw4Mi41NCwxMjAuODQgTDgyLjY1LDEyMC44IEw4Mi42OSwxMjAuNzggTDgyLjc0LDEyMC43NiBMODIuODcsMTIwLjY4IEw4Mi45OCwxMjAuNjIgTDExMS45OCw5OS41NSBMMTEyLjI2LDk5LjI5IEwxMTIuNDgsOTguOTkgTDExMi42Myw5OC42NSBMMTIzLjcxLDY0LjU2IEwxMjMuNzMsNjQuNDkgTDEyMy43NSw2NC40MiBMMTIzLjc3LDY0LjI5IEwxMjMuNzksNjQuMTkgTDEyMy43OSw2NC4xMyBMMTIzLjgsNjQuMDcgTDEyMy43OSw2My45MyBMMTIzLjc5LDYzLjgxIEwxMjMuNzgsNjMuNzcgTDEyMy43OCw2My43MiBMMTIzLjc0LDYzLjU2IEwxMjMuNzEsNjMuNDQgTDExMi42MywyOS4zNSBMMTEyLjQ4LDI5LjAxIEwxMTIuMjYsMjguNzEgTDExMS45OCwyOC40NSBMODIuOTgsNy4zOCBMODIuOTIsNy4zNVpNNDIuOTIsMzQuOTUgTDQyLjY0LDM1LjIxIEw0Mi40MiwzNS41MSBMNDIuMjcsMzUuODUgTDQyLjE5LDM2LjIyIEw0Mi4xOSwzNi42IEw0Mi4yNywzNi45NyBMNDkuOTMsNjAuNTQgTDUzLjg4LDcyLjcyIEwzMi44OCw3Mi43MiBMMTkuMiwzMC42IEw0Ni42NiwxMC42NCBMNzYuMzgsMTAuNjRaTTQ2LjEsMzcuMSBMODEuOTIsMTEuMDYgTDEwOS4zOSwzMS4wMiBMMTE4LjU4LDU5LjI5IEw4NS4xMSwzNC45NyBMODQuNzgsMzQuNzkgTDg0LjQyLDM0LjY3IEw4NC4wNSwzNC42MyBMODMuNjgsMzQuNjcgTDgzLjMyLDM0Ljc5IEw4Mi45OSwzNC45NyBMNjIuOTQsNDkuNTQgTDUyLjU5LDU3LjA3Wk04NC4wNSwzOC42NSBMMTE5Ljg4LDY0LjY5IEwxMDkuMzksOTYuOTggTDg1LjM0LDExNC40NSBMOTguMTMsNzUuMTEgTDk4LjIxLDc0Ljc0IEw5OC4yMSw3NC4zNiBMOTguMTMsNzMuOTkgTDk3Ljk4LDczLjY1IEw5Ny43Niw3My4zNSBMOTcuNDgsNzMuMDkgTDc3LjQyLDU4LjUyIEw2Ny4wNiw1MVpNMjkuODYsNzUuMDggTDMwLjAxLDc1LjQyIEwzMC4yMyw3NS43MiBMMzAuNTEsNzUuOTggTDMwLjg0LDc2LjE2IEwzMS4yLDc2LjI4IEwzMS41Nyw3Ni4zMiBMNTYuMzYsNzYuMzIgTDY5LjE2LDc2LjMyIEw2Mi42Nyw5Ni4yOSBMMTguMzksOTYuMjkgTDcuODksNjQgTDE3LjA4LDM1LjczWk03Ny4zMSw2Mi44OSBMOTQuMyw3NS4yNCBMODAuNjEsMTE3LjM2IEw0Ni42NiwxMTcuMzYgTDIyLjYyLDk5Ljg5IEw2My45OCw5OS44OSBMNjQuMzUsOTkuODUgTDY0LjcxLDk5LjczIEw2NS4wNCw5OS41NSBMNjUuMzIsOTkuMjkgTDY1LjU0LDk4Ljk5IEw2NS42OSw5OC42NSBMNzMuMzUsNzUuMDggTDczLjM1LDc1LjA4IEw3My4zNSw3NS4wOFpNNTcuNjcsNzIuNzIgTDUzLjc2LDYwLjY3IEw2NCw1My4yMiBMNzQuMjQsNjAuNjcgTDcwLjMzLDcyLjcyWiIvPjwvc3ZnPgo=" alt="" style="width:120px" onerror="this.outerHTML='<span class=\'mono\'>isotipo actual</span>'"></div>
+        <h4 class="mt">Isotipo actual</h4>
+        <p>Cinco hojas en giro dentro de un decágono. Trazo uniforme, simetría rotacional.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="height:150px;display:flex;align-items:center;justify-content:center"><span class="pic-x" data-p="roseton" data-z="120"></span></div>
+        <h4 class="mt">El arquetipo que comparte</h4>
+        <p>Esquema del «rosetón entrelazado»: el lenguaje de OpenAI, Qwen y cientos de logos de banco.</p>
+      </div>
+      <div class="card">
+        <h4>Lo que comparten</h4>
+        <ul class="notes">
+          <li><b>01</b>Simetría rotacional: varias piezas iguales que giran alrededor de un centro.</li>
+          <li><b>02</b>Trazo lineal monocromo, sin relleno.</li>
+          <li><b>03</b>Silueta casi circular: a 32 px los dos se leen como una «flor gris».</li>
+          <li><b>04</b>Metáfora abstracta de complejidad, no de lo que el producto hace.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g3 mt">
+      <div class="card"><span class="tag r">Riesgo</span><h4 class="mt">Confusión</h4><p>En un feed de LinkedIn el ojo agrupa por silueta antes de leer. Una silueta de la familia ChatGPT nos pone detrás de la marca más fuerte de la categoría.</p></div>
+      <div class="card"><span class="tag r">Riesgo</span><h4 class="mt">Origen genérico</h4><p>Salió de un banco de logos. No hay garantía de exclusividad y no se puede registrar con solidez.</p></div>
+      <div class="card"><span class="tag l">Oportunidad</span><h4 class="mt">Momento justo</h4><p>El producto maduró y las campañas recién arrancan. Cambiar ahora cuesta poco; dentro de un año, con la marca posicionada, costaría mucho más.</p></div>
+    </div>
+    <div class="card mt" style="border-color:rgba(10,182,188,.35)">
+      <h4>Qué se conserva</h4>
+      <p>El cambio es del <strong>símbolo</strong>. Se mantienen el logotipo «BGenAI» en Archivo Black, la paleta (Cian, Lima, Índigo, Noche), el degradé de 120°, la tipografía, la voz y a BGen como personaje (que se redibuja sobre el símbolo nuevo). Así el cambio se nota y no se pierde lo que ya se construyó.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <div class="wrap">
+    <span class="sec-n">02 · BRIEF</span>
+    <h2>Qué tiene que decir el símbolo</h2>
+    <p class="lead">Un símbolo no puede contar todo el producto. Tiene que elegir <strong>una idea</strong> y decirla mejor que nadie. El manual ya la dice: <span class="grad-text" style="font-weight:800">la IA que hace cosas.</span></p>
+    <div class="grid g4 mt2">
+      <div class="card"><span class="mono">A1</span><h4 class="mt">Ejecutora</h4><p>Movimiento, dirección, resultado. Nada de magia ni de brillo.</p></div>
+      <div class="card"><span class="mono">A2</span><h4 class="mt">Precisa</h4><p>Geometría construible con reglas simples, que se pueda reproducir y animar.</p></div>
+      <div class="card"><span class="mono">A3</span><h4 class="mt">Cercana</h4><p>Tiene que poder volverse BGen sin forzarlo. Calidez sin infantilizar.</p></div>
+      <div class="card"><span class="mono">A4</span><h4 class="mt">Confiable</h4><p>Sólido y sobrio, apto para una corporación y para una pyme.</p></div>
+    </div>
+    <h3 class="mt2">Verdades del producto que puede contar</h3>
+    <div class="tscroll"><table class="mt">
+      <tr><th>Verdad</th><th>Qué significa</th><th>Cómo se ve en una forma</th></tr>
+      <tr><td>Ejecuta, no responde</td><td>El agente lee, escribe, envía y actualiza en los sistemas. Es el claim.</td><td>Dirección, avance, impulso</td></tr>
+      <tr><td>Se conecta a tus sistemas</td><td>Gmail, Drive, Odoo, WhatsApp, Slack, Notion y más.</td><td>Encastre, dos partes que forman un todo</td></tr>
+      <tr><td>Construye sin programadores</td><td>Sistemas, automatizaciones y contenido a partir de lenguaje natural.</td><td>Primitivas, construcción</td></tr>
+      <tr><td>Multi-LLM</td><td>Más de 10 modelos; el agente elige el correcto.</td><td>Convergencia, selección</td></tr>
+      <tr><td>Un agente con cara</td><td>BGen: el agente en persona, en chat, onboarding y redes.</td><td>BGen, que vive sobre el símbolo</td></tr>
+      <tr><td>Respaldo humano</td><td>Bizit Global, 25 años, soporte en español.</td><td>Solidez, peso, estabilidad</td></tr>
+    </table></div>
+    <h3 class="mt2">Requisitos técnicos (no negociables)</h3>
+    <div class="grid g3 mt">
+      <div class="card"><h4>16 px</h4><p>Se reconoce como favicon y en la barra de pestañas, sin versión especial obligatoria.</p></div>
+      <div class="card"><h4>Una tinta</h4><p>Funciona en negro, en Niebla, grabado y en foil. El color vive en el fondo.</p></div>
+      <div class="card"><h4>Silueta propia</h4><p>Se reconoce en negativo, desenfocado y a contraluz, sin depender del detalle.</p></div>
+      <div class="card"><h4>Construible</h4><p>Se dibuja con una retícula y reglas que caben en una página del manual.</p></div>
+      <div class="card"><h4>Animable</h4><p>Tiene un gesto natural de movimiento para la carga, el «pensando» y los videos.</p></div>
+      <div class="card"><h4>Registrable</h4><p>Lo bastante distinto para registrarlo en las clases 9 y 42 (software y servicios).</p></div>
+    </div>
+    <h3 class="mt2">Dónde va a vivir</h3>
+    <p>Avatar de WhatsApp del agente, foto de perfil de IG y LinkedIn, ícono de app y PWA, favicon, extensión de VS Code, navbar de la landing, firma «Powered by BGenAI» en los sistemas que generamos, presentaciones comerciales, papelería, video y BGen.</p>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <div class="wrap">
+    <span class="sec-n">03 · BENCHMARK</span>
+    <h2>24 marcas de IA y tecnología</h2>
+    <p class="lead">Relevamos laboratorios de IA, asistentes, herramientas de automatización y marcas tech de referencia. Para cada una: qué forma usa, qué metáfora elige y qué aprendemos.</p>
+    <p class="mt" style="font-size:13px">Los pictogramas son esquemas de la tipología dibujados por nosotros, no los logos originales. Descripciones según las identidades públicas a diciembre de 2026: verificar antes de usar fuera de la empresa.</p>
+    <div style="overflow-x:auto" class="mt">
+    <div class="tscroll"><table class="bench" id="benchTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <div class="wrap">
+    <span class="sec-n">04 · POSICIONAMIENTO</span>
+    <h2>El hueco que nadie ocupa</h2>
+    <p class="lead">Ubicamos cada símbolo según dos preguntas: ¿habla de <strong>pensar</strong> o de <strong>hacer</strong>? ¿Se siente <strong>técnico</strong> o <strong>cercano</strong>?</p>
+    <div class="map mt2" id="map">
+      <div class="axis-x"></div><div class="axis-y"></div>
+      <div class="white"><b>Espacio libre · hacer + cercano</b></div>
+      <span class="lbl" style="left:16px;top:calc(50% + 10px)">Pensar · magia · inteligencia</span>
+      <span class="lbl" style="right:16px;top:calc(50% + 10px)">Hacer · función · acción</span>
+      <span class="lbl" style="left:calc(50% + 10px);top:14px">Cercano · humano</span>
+      <span class="lbl" style="left:calc(50% + 10px);bottom:14px">Técnico · frío</span>
+    </div>
+    <div class="grid g3 mt">
+      <div class="card"><h4>Los laboratorios piensan</h4><p>OpenAI, Gemini, Claude, Meta AI y Apple Intelligence hablan de inteligencia: chispas, halos, flores, degradés. A la izquierda.</p></div>
+      <div class="card"><h4>Las herramientas hacen, en frío</h4><p>Zapier, n8n, Make y UiPath comunican acción, pero con lenguaje de ingeniería: nodos, asteriscos, cajas.</p></div>
+      <div class="card" style="border-color:rgba(178,243,38,.4)"><h4>BGenAI hoy está en el lugar equivocado</h4><p>El obturador cae pegado a OpenAI. El producto, en cambio, es un agente que ejecuta y tiene cara. El arriba a la derecha está casi vacío: ahí tiene que ir el símbolo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <div class="wrap">
+    <span class="sec-n">05 · FAMILIAS</span>
+    <h2>Siete familias de símbolos</h2>
+    <p class="lead">Casi todos los símbolos de la categoría caen en siete familias. Medimos qué tan saturada está cada una para saber dónde es posible diferenciarse.</p>
+    <div class="grid g4 mt2" id="families"></div>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <div class="wrap">
+    <span class="sec-n">06 · DESCARTES</span>
+    <h2>Lo que descartamos y por qué</h2>
+    <p class="lead">Descartar también es diseñar. Estos caminos aparecen primero en cualquier brainstorming de una marca de IA, y por eso mismo no nos sirven.</p>
+    <div class="grid g3 mt2">
+      <div class="card"><span class="tag r">Descartado</span><h4 class="mt">La chispa ✦</h4><p>Ya es el ícono universal de «función con IA» en Google, Notion, Adobe y casi cualquier app. Sería un ícono genérico, no una marca.</p></div>
+      <div class="card"><span class="tag r">Descartado</span><h4 class="mt">El rosetón</h4><p>Es justamente el problema que venimos a resolver.</p></div>
+      <div class="card"><span class="tag r">Descartado</span><h4 class="mt">Burbuja de chat</h4><p>Dice «chatbot», que es lo que el claim niega: «un chatbot responde, un agente ejecuta».</p></div>
+      <div class="card"><span class="tag r">Descartado</span><h4 class="mt">Cerebro y red neuronal</h4><p>El cliché más gastado de la categoría. Habla de tecnología, no de resultado.</p></div>
+      <div class="card"><span class="tag r">Descartado</span><h4 class="mt">Robot genérico</h4><p>Cabeza cuadrada con antena. Infantiliza y es imposible de registrar.</p></div>
+      <div class="card"><span class="tag r">Descartado</span><h4 class="mt">Blob con degradé</h4><p>Depende del color y del brillo. Muere en una tinta y a 16 px.</p></div>
+      <div class="card"><span class="tag r">Descartado</span><h4 class="mt">Red de nodos genérica</h4><p>Puntos unidos por líneas: tapa de banco de imágenes. No dibuja nada propio.</p></div>
+      <div class="card"><span class="tag r">Descartado · ronda 1</span><h4 class="mt">La inicial y los íconos</h4><p>La B, el play, el botón de encendido y los nodos explican, pero no construyen un símbolo propio. Gemini no es una G ni Claude una C.</p></div>
+      <div class="card"><span class="tag g">Evaluado</span><h4 class="mt">Evolucionar el obturador</h4><p>Simplificarlo conserva poco reconocimiento (la marca es joven) y no lo saca de la familia ChatGPT. El cambio tiene que ser de raíz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06b · POR QUÉ UN SÍMBOLO ============ -->
+<section id="s6b">
+  <div class="wrap">
+    <span class="sec-n">07 · POR QUÉ UN SÍMBOLO Y NO UNA B</span>
+    <h2>«No entiendo el logo.<br>¿Por qué no usamos la B?»</h2>
+    <p class="lead">Es la pregunta que va a aparecer, y es razonable. La respuesta corta: <strong>la B ya está en el nombre</strong>, que va siempre al lado. El símbolo no está para deletrear la marca: está para que la reconozcas <strong>sin leerla</strong>.</p>
+
+    <div class="grid g2 mt2" style="align-items:stretch">
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:40px">
+        <div class="lockup" style="font-size:58px;color:var(--niebla)"><span class="ph" style="width:64px;height:64px;border-color:var(--lavanda)"></span>BGenAI</div>
+        <div style="display:flex;gap:40px;font-size:13px;color:var(--lavanda);text-align:center">
+          <div><div style="height:2px;width:70px;background:var(--lima);margin:0 auto 10px"></div>Símbolo<br><strong>se reconoce</strong></div>
+          <div><div style="height:2px;width:170px;background:var(--cian);margin:0 auto 10px"></div>Logotipo<br><strong>se lee: acá está la B</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Cada pieza tiene un trabajo distinto</h4>
+        <ul class="notes">
+          <li><b>01</b><span>El <strong>logotipo</strong> (BGenAI en Archivo Black) dice el nombre. No cambia: la B sigue ahí, más grande que nunca.</span></li>
+          <li><b>02</b><span>El <strong>símbolo</strong> es la firma visual. Va donde no entra el nombre: el avatar de WhatsApp, la app, la pestaña del navegador o la esquina de un video.</span></li>
+          <li><b>03</b><span>Si el símbolo repite la B, las dos piezas dicen lo mismo y se desperdicia la oportunidad de decir algo más: que BGenAI <strong>hace</strong>.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="mt2">Las marcas más reconocidas del mundo no usan su inicial</h3>
+    <p>Ninguna de estas formas explica el nombre ni lo que vende la empresa. Las reconocemos porque las vimos miles de veces, siempre iguales, asociadas a una experiencia.</p>
+    <div class="grid g3 mt">
+      <div class="card"><span class="mono">Apple · 1977</span><h4 class="mt">Una manzana para vender computadoras</h4><p>El primer logo de Apple era un grabado de Newton bajo un manzano: la manzana como símbolo del conocimiento. La manzana mordida que conocemos lo simplificó. La mordida está para que se lea como manzana y no como una cereza, a cualquier tamaño. En una época de computadoras grises y frías, una fruta decía lo que Apple quería ser: algo simple, humano y cercano. Nadie piensa «fruta» cuando la ve: piensa «Apple».</p></div>
+      <div class="card"><span class="mono">Nike · 1971</span><h4 class="mt">Un trazo para vender zapatillas</h4><p>El swoosh no es una zapatilla ni una N. Es un gesto de movimiento, que remite a las alas de Niké, la diosa griega de la victoria. Durante años convivió con el nombre al lado; desde mediados de los noventa aparece solo, y alcanza.</p></div>
+      <div class="card"><span class="mono">Shell · Mercedes · Starbucks</span><h4 class="mt">Una concha, una estrella, una sirena</h4><p>Shell vende energía con una concha marina (la familia fundadora vendía conchas antes que petróleo). La estrella de tres puntas de Mercedes habla de motores en tierra, agua y aire. Starbucks sacó el nombre de su logo en 2011 y quedó sólo la sirena.</p></div>
+    </div>
+
+    <h3 class="mt2">En inteligencia artificial pasa lo mismo</h3>
+    <p>Las marcas con las que nos van a comparar eligieron un símbolo abstracto. Nadie las confunde ni pide que «se lea la letra».</p>
+    <div class="grid g4 mt">
+      <div class="card" style="text-align:center"><div class="pic" style="width:72px;height:72px;margin:0 auto"><span class="pic-x" data-p="radial" data-z="46" data-c="#E6E6F0"></span></div><h4 class="mt">Claude</h4><p>Una mancha radial terracota. No hay ninguna C, y la reconocés al instante.</p></div>
+      <div class="card" style="text-align:center"><div class="pic" style="width:72px;height:72px;margin:0 auto"><span class="pic-x" data-p="chispa" data-z="46" data-c="#E6E6F0"></span></div><h4 class="mt">Gemini</h4><p>Una chispa de cuatro puntas. No es una G: es la idea de una chispa.</p></div>
+      <div class="card" style="text-align:center"><div class="pic" style="width:72px;height:72px;margin:0 auto"><span class="pic-x" data-p="roseton" data-z="46" data-c="#E6E6F0"></span></div><h4 class="mt">ChatGPT</h4><p>Un nudo de bandas que giran. Ni una O, ni una C: una forma.</p></div>
+      <div class="card" style="text-align:center"><div class="pic" style="width:72px;height:72px;margin:0 auto"><span class="pic-x" data-p="barras" data-z="46" data-c="#E6E6F0"></span></div><h4 class="mt">ElevenLabs</h4><p>Dos barras, como una pausa. Sin letras, y es una de las marcas de voz más reconocidas.</p></div>
+    </div>
+    <p class="mt" style="font-size:13px">Pictogramas esquemáticos dibujados por nosotros, no los logos originales.</p>
+
+    <h3 class="mt2">Una B no nos diferenciaría</h3>
+    <p>La B ya la usan Bitcoin, Booking, Bing, Behance, Beats, Bootstrap y Blogger, entre muchas otras. Una letra es de todos: por más que la dibujemos bien, a 16 px una B es una B. Una forma propia, en cambio, se puede registrar y es nuestra.</p>
+    <div class="grid g6 mt">
+      <div class="tile" style="background:#15151f;aspect-ratio:1"><span style="font:400 64px 'Archivo Black';color:var(--pizarra)">B</span></div>
+      <div class="tile" style="background:#15151f;aspect-ratio:1"><span style="font:800 64px Inter;color:var(--pizarra)">b</span></div>
+      <div class="tile" style="background:#15151f;aspect-ratio:1"><span style="font:500 60px 'JetBrains Mono';color:var(--pizarra)">B</span></div>
+      <div class="tile" style="background:#15151f;aspect-ratio:1"><span style="font:700 64px Georgia,serif;color:var(--pizarra)">B</span></div>
+      <div class="tile" style="background:#15151f;aspect-ratio:1"><span style="font:400 64px 'Archivo Black';color:var(--pizarra)">B.</span></div>
+      <div class="tile" style="background:#15151f;aspect-ratio:1;border-color:rgba(178,243,38,.45)"><span class="ph" style="width:70px;height:70px;border-color:var(--lavanda)"></span></div>
+    </div>
+
+    <h3 class="mt2">Cómo una forma pasa a significar «BGenAI»</h3>
+    <p>Un símbolo se lee en tres capas. La primera se ve; las otras dos las construye la comunicación con el tiempo.</p>
+    <div class="grid g3 mt">
+      <div class="card"><span class="mono">Capa 1 · La forma</span><h4 class="mt">Lo que se ve</h4><p>Un círculo partido, un cuadrado partido, un bloque y su pieza. Formas simples, que se recuerdan y se pueden dibujar de memoria.</p></div>
+      <div class="card"><span class="mono">Capa 2 · El gesto</span><h4 class="mt">Lo que se siente</h4><p>Todas están en movimiento: algo avanza, sale o encaja. Es la diferencia con las IAs que «piensan»: la nuestra <strong>hace</strong>. Es el claim, «agentes que ejecutan, no solo responden», convertido en forma.</p></div>
+      <div class="card"><span class="mono">Capa 3 · La historia</span><h4 class="mt">Lo que significa</h4><p>Cuando el símbolo aparece una y otra vez junto a «Acción ejecutada», a un cliente atendido por WhatsApp o a un reporte que llegó solo, la forma pasa a querer decir eso. Así la manzana pasó a querer decir Apple.</p></div>
+    </div>
+
+    <h3 class="mt2">Del nombre al símbolo solo, en etapas</h3>
+    <div class="grid g3 mt">
+      <div class="card"><span class="tag">Etapa 1 · Lanzamiento</span><div class="lockup mt" style="font-size:34px;color:var(--niebla)"><span class="ph" style="width:38px;height:38px;border-color:var(--lavanda)"></span>BGenAI</div><p class="mt">Símbolo y nombre siempre juntos, en todas las piezas. La gente aprende que esa forma es BGenAI.</p></div>
+      <div class="card"><span class="tag">Etapa 2 · Convivencia</span><div class="mt" style="display:flex;gap:14px;align-items:center"><div style="width:54px;height:54px;border-radius:50%;background:var(--indigo);display:flex;align-items:center;justify-content:center;border:1px solid var(--line2)"><span class="ph" style="width:32px;height:32px;border-color:var(--lavanda)"></span></div><div style="width:54px;height:54px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center"><span class="ph" style="width:34px;height:34px;border-color:#0A0A0C"></span></div></div><p class="mt">El símbolo solo en avatar, app y favicon, siempre cerca del nombre (perfil, título de la pestaña, nombre de la app).</p></div>
+      <div class="card"><span class="tag l">Etapa 3 · Reconocimiento</span><div class="mt" style="height:54px;display:flex;align-items:center"><span class="ph" style="width:50px;height:50px;border-color:var(--lavanda)"></span></div><p class="mt">El símbolo funciona solo, como el swoosh de Nike o la sirena de Starbucks (que en 2011 dejó de llevar el nombre). Eso no se decreta: se gana con años de uso constante.</p></div>
+    </div>
+
+    <div class="card mt2" style="border-color:rgba(178,243,38,.45);padding:34px">
+      <span class="mono" style="color:var(--lima)">Respuesta corta para cuando pregunten</span>
+      <p class="lead mt" style="max-width:none">«La B ya está en el nombre, que va siempre al lado del símbolo. El símbolo no está para deletrear BGenAI, sino para que lo reconozcas sin leerlo, como la manzana de Apple, la chispa de Gemini o la mancha de Claude. Y en lugar de repetir una letra, dice lo que hacemos: es una forma en movimiento, porque nuestra IA no se queda en responder, ejecuta.»</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <div class="wrap">
+    <span class="sec-n">08 · LA REGLA DE ESTA RONDA</span>
+    <h2>Una forma, no una letra</h2>
+    <p class="lead">Ni la chispa de Gemini es una G, ni la mancha de Claude es una C, ni el nudo de OpenAI es una O. Son <strong>formas propias</strong> que se vuelven la marca a fuerza de verlas siempre iguales. Esta ronda trabaja con tres reglas:</p>
+    <div class="grid g3 mt2">
+      <div class="card"><span class="mono">Regla 01</span><h4 class="mt">Sin letras</h4><p>Nada de iniciales. La forma no explica el nombre: se carga de significado con el uso.</p></div>
+      <div class="card"><span class="mono">Regla 02</span><h4 class="mt">Sin íconos de interfaz</h4><p>Nada de play, encendido, check, nodos ni burbujas. Si ya es un ícono del sistema operativo, no puede ser nuestro.</p></div>
+      <div class="card"><span class="mono">Regla 03</span><h4 class="mt">Un gesto, una idea</h4><p>Cada símbolo es una sola forma (o dos primitivas) con un gesto de movimiento: la marca que <em>hace</em>, no la que piensa.</p></div>
+    </div>
+    <h3 class="mt2">Qué tienen en común los símbolos que funcionan</h3>
+    <div class="tscroll"><table class="mt">
+      <tr><th>Rasgo</th><th>Gemini</th><th>Claude</th><th>ChatGPT</th><th>Lo que pedimos</th></tr>
+      <tr><td>Silueta</td><td>Estrella cóncava de 4 puntas</td><td>Estallido irregular</td><td>Nudo hexagonal</td><td>Reconocible en negro, desenfocada, a 16 px</td></tr>
+      <tr><td>Construcción</td><td>Arcos exactos</td><td>Trazo humano</td><td>Bandas iguales que giran</td><td>Pocas piezas, reglas simples</td></tr>
+      <tr><td>Color propio</td><td>Azul a violeta</td><td>Terracota</td><td>Negro</td><td>Un color que nadie tenga</td></tr>
+      <tr><td>Significado</td><td>Chispa de ideas</td><td>Creatividad humana</td><td>Complejidad, inteligencia</td><td>Acción: la IA que hace</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ 07b exploración ============ -->
+<section id="s7b">
+  <div class="wrap">
+    <span class="sec-n">08 · EXPLORACIÓN</span>
+    <h2>Más de 60 bocetos, seis tandas</h2>
+    <p class="lead">Así se llega a un símbolo: dibujando mucho y descartando casi todo. Esta es la selección de 36 bocetos de las cinco primeras tandas, más los dos cuadrados de esta ronda, cada uno con su veredicto (las variantes de proporción quedaron afuera). Los cuatro que siguen están marcados en verde.</p>
+    <div class="grid g6 mt2" id="sketches"></div>
+    <p class="mt" style="font-size:14px">Criterio de descarte: si a 32 px se lee como otra cosa (luna, nube, smiley, interruptor, hoja, ojo, enchufe) o si se parece a una marca existente, queda afuera, por linda que sea.</p>
+  </div>
+</section>
+
+<!-- ============ 07c color ============ -->
+<section id="s7c">
+  <div class="wrap">
+    <span class="sec-n">08 · COLOR</span>
+    <h2>El color vive en el fondo</h2>
+    <p class="lead">La mitad del reconocimiento de Claude es su terracota, y la de Gemini, su degradé azul. Revisamos los colores de la categoría: <strong>el Lima no lo usa ninguna marca de IA</strong>. Es nuestro y ya está en la paleta.</p>
+    <div class="grid g6 mt2" id="colors"></div>
+    <div class="card mt" style="border-color:rgba(178,243,38,.4)">
+      <h4>Decisión: el símbolo va siempre en un solo color</h4>
+      <p>Como en el manual v2.0: positivo (Negro) o negativo (Niebla o Blanco). El símbolo se tiene que reconocer sólo por su forma. El color de marca vive en el fondo: un avatar con fondo Lima o con el degradé Cian → Lima no lo tiene ninguna otra marca de IA, y eso suma reconocimiento sin tocar el símbolo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07d método ============ -->
+<section id="s7d">
+  <div class="wrap">
+    <span class="sec-n">08 · DE LA IDEA A LA FORMA</span>
+    <h2>Dos familias, cuatro conceptos</h2>
+    <div class="tscroll"><table class="mt2">
+      <tr><th>Concepto</th><th>Familia</th><th>Gesto</th><th>Qué cuenta del producto</th></tr>
+      <tr><td>A · Desfase</td><td>Geométrico partido</td><td>Un todo que se pone en marcha</td><td>El instante en que el pedido pasa a ser un hecho. Vos y el agente: dos partes de un mismo trabajo.</td></tr>
+      <tr><td>D · Encastre</td><td>Bloque y pieza</td><td>Encajar</td><td>La pieza que faltaba: BGenAI se integra a tu empresa y a tus sistemas, y pone las cosas en su lugar.</td></tr>
+      <tr><td>E · Desfase cuadrado</td><td>Geométrico partido</td><td>Un bloque que se pone en marcha</td><td>La misma acción que A, con más peso: una plataforma sólida que ejecuta.</td></tr>
+      <tr><td>F · Base recta</td><td>Geométrico partido</td><td>Un bloque apoyado que se abre</td><td>Estabilidad primero: la mitad de abajo es la base y la de arriba es lo que se mueve.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ CONCEPTOS (se completan por JS) ============ -->
+<div id="concepts"></div>
+
+<!-- ============ 11b ============ -->
+<section id="s11b">
+  <div class="wrap">
+    <span class="sec-n">13 · VARIANTES EN DETALLE</span>
+    <h2>Mesa de variantes</h2>
+    <p class="lead">Cada concepto en sus tres variantes, con lo que cambia en la construcción, cómo se comporta en chico y en sus aplicaciones, y qué gana y qué pierde cada una. Las barras describen cada variante; no suman un puntaje ni marcan una ganadora.</p>
+    <h3 class="mt2">Las doce, de un vistazo</h3>
+    <div id="mesa" class="mt"></div>
+    <div id="mesaDetail"></div>
+  </div>
+</section>
+
+<!-- ============ BGEN ============ -->
+<section id="sBG">
+  <div class="wrap">
+    <span class="sec-n">14 · BGEN</span>
+    <h2>El logo firma. BGen habla.</h2>
+    <p class="lead">El visor y los ojos no forman parte del logo: son de BGen, el agente en persona. BGen usa como cuerpo el símbolo que se elija, así los dos se reconocen como una misma marca sin reemplazarse.</p>
+    <div class="grid g4 mt2" id="bgenAll"></div>
+    <h3 class="mt2">Cuándo va cada uno</h3>
+    <div style="overflow-x:auto"><table class="mt">
+      <tr><th>Pieza</th><th>Logo, sin ojos</th><th>BGen, con visor y ojos</th></tr>
+      <tr><td>Firma y cierre</td><td>Web, presentaciones, contratos, papelería, «Powered by»</td><td>Nunca firma una pieza</td></tr>
+      <tr><td>Íconos</td><td>App, favicon, foto de perfil de la empresa</td><td>Avatar del agente dentro del chat</td></tr>
+      <tr><td>Conversación</td><td>No interviene</td><td>Chat, onboarding, mensajes de estado y redes</td></tr>
+      <tr><td>Fondos</td><td>Claros, oscuros y de color</td><td>Sólo oscuros: Negro, Noche o Índigo</td></tr>
+      <tr><td>Movimiento</td><td>Se mueven las piezas del símbolo</td><td>Se mueven los ojos y la boca; el cuerpo no se deforma</td></tr>
+    </table></div>
+    <h3 class="mt2">En una conversación</h3>
+    <p>El logo identifica a la empresa en el encabezado y BGen es quien contesta. Pantallas ilustrativas.</p>
+    <div class="grid g4 mt" id="bgenChat"></div>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <div class="wrap">
+    <span class="sec-n">15 · EN CONTEXTO</span>
+    <h2>Los cuatro, donde van a vivir</h2>
+    <p class="lead">Un símbolo se elige en su contexto real, no sobre una lámina en blanco. Cambiá de concepto para verlo en la pestaña del navegador, en el celular, en WhatsApp y en Instagram, al lado de ChatGPT y Gemini.</p>
+    <div class="tabs mt2" id="ctxTabs">
+      <button data-k="a" class="on">A · Desfase</button><button data-k="d">D · Encastre</button><button data-k="e">E · Desfase cuadrado</button><button data-k="f">F · Base recta</button><button data-k="x">Actual</button>
+    </div>
+    <div class="ctx">
+      <div>
+        <div class="browser">
+          <div class="tabbar">
+            <div class="tb"><span class="ctx-s" data-z="16" data-c="#0A0A0C"></span>BGenAI · Agentes de IA</div>
+            <div class="tb off"><span class="pic-x" data-p="roseton" data-z="14" data-c="#666"></span>ChatGPT</div>
+            <div class="tb off"><span class="pic-x" data-p="chispa" data-z="14" data-c="#666"></span>Gemini</div>
+          </div>
+          <div class="nav"><div class="lockup ctx-lock" style="font-size:22px;color:var(--niebla)"></div><div><span>Soluciones</span><span>Precios</span><span>Seguridad</span></div></div>
+          <div class="hero"><div style="font:400 30px/1.05 'Archivo Black';letter-spacing:-.02em">Agentes de IA que<br><span class="grad-text">ejecutan</span>, no solo responden.</div><div style="margin-top:22px;display:inline-block;padding:11px 18px;border-radius:10px;background:var(--grad);color:var(--negro);font:800 13px Inter">Agendar discovery gratuito →</div></div>
+        </div>
+        <div class="ig">
+          <div class="ring"><div class="ctx-sig" data-z="44"></div></div>
+          <div><div style="font-weight:700">bgenai.io</div><div style="font-size:13px;color:#aaa">Agentes de IA que ejecutan. Hechos en Argentina para toda Latinoamérica.</div></div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="ap"><div class="ic"></div>Mail</div><div class="ap"><div class="ic"></div>Drive</div><div class="ap"><div class="ic"></div>Calendario</div><div class="ap"><div class="ic"></div>Notas</div>
+        <div class="ap"><div class="ic"></div>Fotos</div><div class="ap"><div class="ic" id="phoneIcon" style="background:#0A0A0C;display:flex;align-items:center;justify-content:center"></div>BGenAI</div><div class="ap"><div class="ic"></div>Slack</div><div class="ap"><div class="ic"></div>Banco</div>
+        <div class="ap"><div class="ic"></div>Mapas</div><div class="ap"><div class="ic"></div>Clima</div><div class="ap"><div class="ic"></div>Música</div><div class="ap"><div class="ic"></div>Ajustes</div>
+      </div>
+      <div class="wa">
+        <div class="hd"><div class="av ctx-sig" data-z="24"></div><div><div style="font-weight:600;font-size:14px;color:#e9edef">BGenAI Agent</div><div style="font-size:12px;color:#8696a0">en línea</div></div></div>
+        <div class="msg in">Hola, quiero el estado del pedido 4512 y que me reenvíen la factura.</div>
+        <div class="msg out">Listo. El pedido 4512 sale mañana por OCA. Te reenvié la factura a tu mail.</div>
+        <div class="msg in">Genial, gracias.</div>
+        <div style="margin:14px;display:flex;align-items:center;gap:8px;font-size:12px;color:#8696a0"><span class="ctx-s" data-z="14" data-c="#8696a0"></span>Acción ejecutada en Odoo · Gmail</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <div class="wrap">
+    <span class="sec-n">16 · EVALUACIÓN</span>
+    <h2>Evaluación comparada</h2>
+    <p class="lead">Puntuamos de 1 a 5 cada concepto contra los criterios del brief, ponderados según su importancia para BGenAI. Es una guía para la conversación, no un veredicto. A y D conservan los puntajes de la v0.3; los de E y F son una primera propuesta del equipo. Se evalúa el logo sin ojos.</p>
+    <div style="overflow-x:auto" class="mt2"><table class="mx" id="matrix"></table></div>
+  </div>
+</section>
+
+<!-- ============ 17 ============ -->
+<section id="s17">
+  <div class="wrap">
+    <span class="sec-n">17 · PRÓXIMOS PASOS</span>
+    <h2>Del concepto a la producción</h2>
+    <div class="grid g3 mt2">
+      <div class="card"><span class="mono">Paso 1</span><h4 class="mt">Elección</h4><p>El Directorio elige un concepto (o un cruce) y marca lo que le gusta y lo que no de los demás.</p></div>
+      <div class="card"><span class="mono">Paso 2</span><h4 class="mt">Test de parecido</h4><p>Búsqueda inversa de imagen y consulta en bases de marcas (INPI Argentina, WIPO Global Brand Database, EUIPO) en clases 9 y 42, antes de invertir en el refinamiento.</p></div>
+      <div class="card"><span class="mono">Paso 3</span><h4 class="mt">Refinamiento</h4><p>Sobre la variante elegida: ajuste fino de proporciones, correcciones ópticas y versión small para 16–24 px.</p></div>
+      <div class="card"><span class="mono">Paso 4</span><h4 class="mt">Test con personas</h4><p>Test de 5 segundos con 20 personas (clientes y no clientes): qué recuerdan, qué les sugiere y si lo confunden con otra marca.</p></div>
+      <div class="card"><span class="mono">Paso 5</span><h4 class="mt">Producción final</h4><p>SVG, PNG y PDF CMYK; favicons, app icons y maskable; avatares; animación (Lottie y MP4); BGen redibujado en sus seis estados.</p></div>
+      <div class="card"><span class="mono">Paso 6</span><h4 class="mt">Manual v3.0 y transición</h4><p>Actualización del manual, la biblioteca de recursos, las plantillas de redes, la landing y el producto, con una fecha única de lanzamiento.</p></div>
+    </div>
+    <div class="card mt" style="border-color:rgba(178,243,38,.4)">
+      <h4>Para la reunión con el Directorio</h4>
+      <p>Tres preguntas que conviene contestar en la sesión: ¿Qué concepto pasa a la iteración final? Dentro de ese concepto, ¿qué variante? ¿Convence cómo se ve BGen sobre ese símbolo?</p>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><div class="wrap">BGenAI · Nuevo isologo · Desarrollo de concepto v0.4 · Bizit Global · Documento interno para el Directorio. Los símbolos son propuestas en desarrollo y no deben publicarse.</div></div>
+
+<script>
+let UID=0;
+const NIE='#E6E6F0',NEG='#0A0A0C',LIM='#B2F326',CIA='#0AB6BC',NOC='#131315';
+/* ================= SÍMBOLOS =================
+   c = color principal · c2 = color de la segunda pieza (versión firma) */
+const f1=n=>+n.toFixed(2);
+const dosMitades=(p,q,off,c,c2)=>`<g transform="rotate(-30 64 64)"><path class="h1" d="${p}" fill="${c}" transform="translate(${-off},0)"/><path class="h2" d="${q}" fill="${c2||c}" transform="translate(${off},0)"/></g>`;
+const DRAW={
+  // A · Desfase: círculo R=44 partido a 30°, mitades corridas sobre el corte
+  a:({cut=6,off=11,p=0}={},c,c2)=>{const t=64-cut/2,b=64+cut/2;
+    if(!p)return dosMitades(`M20 ${t}A44 44 0 0 1 108 ${t}Z`,`M20 ${b}A44 44 0 0 0 108 ${b}Z`,off,c,c2);
+    const k=(y,g)=>{const x0=20+p*.05,yy=y-g*p;return `M${20+p} ${y}H${108-p}Q${108} ${y} ${f1(64+Math.sqrt(44*44-p*p))} ${yy}A44 44 0 0 ${g>0?0:1} ${f1(64-Math.sqrt(44*44-p*p))} ${yy}Q20 ${y} ${20+p} ${y}Z`};
+    return dosMitades(k(t,1),k(b,-1),off,c,c2)},
+  // D · Encastre: bloque de 84 con mordida + pieza que sale en diagonal
+  d:({m=40,r=34,out=9,q=0}={},c)=>`<path d="M32 24H${104-m}A${m} ${m} 0 0 0 104 ${24+m}V96A12 12 0 0 1 92 108H32A12 12 0 0 1 20 96V36A12 12 0 0 1 32 24Z" fill="${c}"/><g transform="translate(${out},${-out})"><path class="piece" d="M${104-q} 24${q?`A${q} ${q} 0 0 1 104 ${24+q}`:''}V${24+r}A${r} ${r} 0 0 1 ${104-r} 24Z" fill="${c}"/></g>`,
+  // E · Desfase cuadrado: cuadrado de 80 con puntas redondeadas, mismo corte y desfase que A
+  e:({cut=6,off=11,r=20}={},c,c2)=>{const t=64-cut/2,b=64+cut/2;return dosMitades(`M24 ${t}V${t-40+r}a${r} ${r} 0 0 1 ${r} ${-r}H${104-r}a${r} ${r} 0 0 1 ${r} ${r}V${t}Z`,`M24 ${b}V${b+40-r}a${r} ${r} 0 0 0 ${r} ${r}H${104-r}a${r} ${r} 0 0 0 ${r} ${-r}V${b}Z`,off,c,c2)},
+  // F · Base recta: cuadrado de 80 sin girar, cabeza redondeada y base plana
+  f:({cut=6,off=9,r=18,rb=0}={},c,c2)=>{const T=Math.tan(Math.PI/6),h=cut/2/Math.cos(Math.PI/6),dx=f1(off*Math.cos(Math.PI/6)),dy=f1(off/2);
+    const media=r=>{const yl=64+40*T-h;let yr=64-40*T-h,x=104;
+      if(yr<24+r){const cx=104-r,cy=24+r,k=64+64*T-h;const A=1+T*T,B=-2*cx-2*T*(k-cy),C=cx*cx+(k-cy)**2-r*r;x=(-B+Math.sqrt(B*B-4*A*C))/(2*A);yr=k-T*x;
+        return `M24 ${f1(yl)}V${24+r}a${r} ${r} 0 0 1 ${r} ${-r}H${104-r}A${r} ${r} 0 0 1 ${f1(x)} ${f1(yr)}Z`}
+      return `M24 ${f1(yl)}V${24+r}a${r} ${r} 0 0 1 ${r} ${-r}H${104-r}a${r} ${r} 0 0 1 ${r} ${r}V${f1(yr)}Z`};
+    return `<path class="h1" d="${media(r)}" fill="${c}" transform="translate(${-dx},${dy})"/><g transform="translate(${dx},${-dy})"><path class="h3" d="${media(rb)}" fill="${c2||c}" transform="rotate(180 64 64)"/></g>`}
+};
+/* versión small (hasta 24 px): más aire en el corte para que no se cierre */
+const CHICO={a:{cut:9},d:{m:43,r:33,out:10},e:{cut:9},f:{cut:9}};
+const SYM={};for(const k in DRAW)SYM[k]=(c,c2,p)=>DRAW[k](p,c,c2);
+function svg(k,c=NIE,z=48,c2,cls=''){return `<svg class="${cls}" viewBox="0 0 128 128" width="${z}" height="${z}" xmlns="http://www.w3.org/2000/svg">${SYM[k](c,c2,z<=24?CHICO[k]:undefined)}</svg>`}
+function sig(k,z,cls=''){return svg(k,NIE,z,null,cls)} // negativo sobre oscuro: siempre un solo color
+
+/* pictogramas del benchmark (esquemas propios) */
+const PIC={
+  roseton:c=>{let s='';for(let i=0;i<6;i++)s+=`<rect x="44" y="18" width="40" height="66" rx="20" fill="none" stroke="${c}" stroke-width="7" transform="rotate(${i*60} 64 64)"/>`;return s},
+  chispa:c=>`<path d="M64 10 C68 50 78 60 118 64 C78 68 68 78 64 118 C60 78 50 68 10 64 C50 60 60 50 64 10Z" fill="${c}"/>`,
+  radial:c=>{let s='';for(let i=0;i<12;i++){const l=i%2?36:48;s+=`<line x1="64" y1="64" x2="${64+l*Math.cos(i*Math.PI/6)}" y2="${64+l*Math.sin(i*Math.PI/6)}" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`}return s},
+  anillo:c=>`<circle cx="64" cy="64" r="40" fill="none" stroke="${c}" stroke-width="18"/>`,
+  lazo:c=>`<path d="M30 64 C30 30 64 30 64 64 C64 98 98 98 98 64 C98 30 64 30 64 64 C64 98 30 98 30 64Z" fill="none" stroke="${c}" stroke-width="12"/>`,
+  barra:c=>`<line x1="40" y1="108" x2="88" y2="20" stroke="${c}" stroke-width="16" stroke-linecap="round"/>`,
+  pixel:c=>{let s='';[[0,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[3,2],[0,3],[3,3]].forEach(([x,y])=>s+=`<rect x="${24+x*20}" y="${24+y*20}" width="20" height="20" fill="${c}"/>`);return s},
+  animal:c=>`<path d="M18 70 C18 44 50 34 78 42 C96 47 108 58 110 70 L122 58 L120 84 C104 98 60 104 34 94 C24 90 18 82 18 70Z" fill="${c}"/>`,
+  libro:c=>`<path d="M64 20 V108 M20 40 L64 64 L108 40 M20 88 L64 64 L108 88 M20 40 V88 M108 40 V88" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+  blobs:c=>`<circle cx="50" cy="56" r="28" fill="${c}" opacity=".9"/><circle cx="80" cy="70" r="24" fill="${c}" opacity=".55"/><circle cx="60" cy="90" r="14" fill="${c}" opacity=".35"/>`,
+  cara:c=>`<circle cx="64" cy="64" r="48" fill="none" stroke="${c}" stroke-width="9"/><circle cx="48" cy="56" r="7" fill="${c}"/><circle cx="80" cy="56" r="7" fill="${c}"/><path d="M44 78 Q64 96 84 78" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`,
+  barco:c=>`<path d="M64 14 L64 92 L28 92Z M70 30 L104 92 L70 92Z M22 100 H106 L96 112 H32Z" fill="${c}"/>`,
+  barras:c=>`<rect x="40" y="20" width="16" height="88" rx="3" fill="${c}"/><rect x="72" y="20" width="16" height="88" rx="3" fill="${c}"/>`,
+  cubo:c=>`<path d="M64 14 L108 39 V89 L64 114 L20 89 V39Z M20 39 L64 64 L108 39 M64 64 V114" fill="none" stroke="${c}" stroke-width="8" stroke-linejoin="round"/>`,
+  bloques:c=>`<rect x="28" y="20" width="34" height="28" rx="4" fill="${c}"/><rect x="62" y="48" width="34" height="32" rx="4" fill="${c}"/><rect x="28" y="80" width="34" height="28" rx="4" fill="${c}"/>`,
+  corazon:c=>`<path d="M64 108 C20 80 14 56 26 40 C38 26 56 30 64 46 C72 30 90 26 102 40 C114 56 108 80 64 108Z" fill="${c}"/>`,
+  asterisco:c=>{let s='';for(let i=0;i<4;i++)s+=`<rect x="56" y="16" width="16" height="96" rx="2" fill="${c}" transform="rotate(${i*45} 64 64)"/>`;return s},
+  nodos:c=>`<path d="M30 64 H54 M74 64 L96 40 M74 64 L96 88" stroke="${c}" stroke-width="7"/><circle cx="24" cy="64" r="12" fill="none" stroke="${c}" stroke-width="7"/><circle cx="64" cy="64" r="12" fill="none" stroke="${c}" stroke-width="7"/><circle cx="104" cy="34" r="12" fill="none" stroke="${c}" stroke-width="7"/><circle cx="104" cy="94" r="12" fill="none" stroke="${c}" stroke-width="7"/>`,
+  trazosM:c=>`<path d="M22 104 L46 24 M50 104 L74 24 M78 104 L102 24" stroke="${c}" stroke-width="14" stroke-linecap="round"/>`,
+  caja:c=>`<rect x="18" y="18" width="92" height="92" rx="6" fill="none" stroke="${c}" stroke-width="8"/><path d="M36 44 V70 Q36 84 50 84 Q64 84 64 70 V44 M84 58 V84 M84 44 V46" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`,
+  nube:c=>`<path d="M36 92 C18 92 14 70 30 64 C28 46 50 38 60 50 C66 34 92 36 94 56 C112 56 114 92 96 92Z" fill="${c}"/>`,
+  triangulo:c=>`<path d="M64 20 L112 104 H16Z" fill="${c}"/>`,
+  lineas:c=>`<defs><clipPath id="cl${UID}"><circle cx="64" cy="64" r="46"/></clipPath></defs><g clip-path="url(#cl${UID++})">${[0,1,2,3,4].map(i=>`<line x1="${-20+i*30}" y1="128" x2="${108+i*30}" y2="0" stroke="${c}" stroke-width="10"/>`).join('')}</g><circle cx="64" cy="64" r="46" fill="none" stroke="${c}" stroke-width="4"/>`
+};
+function pic(k,c='#9898B8',z=28){return `<svg viewBox="0 0 128 128" width="${z}" height="${z}">${PIC[k](c)}</svg>`}
+
+/* ================= BENCHMARK ================= */
+const BENCH=[
+ ['OpenAI · ChatGPT','Laboratorio IA','roseton','Rotacional entrelazado','Rosetón hexagonal de bandas que se cruzan; monocromo.','Complejidad, inteligencia','Es el arquetipo de la categoría. Todo lo que se le parezca se lee como «de la familia».'],
+ ['Claude (Anthropic)','Asistente','radial','Estrella radial orgánica','Explosión de rayos irregulares, trazo con imperfección humana, terracota.','Creatividad, calidez','Un color propio y un trazo humano bastan para diferenciarse en un mar de geometría fría.'],
+ ['Google Gemini','Asistente','chispa','Chispa de cuatro puntas','Estrella cóncava con degradé azul-violeta.','Magia, chispa de ideas','La chispa se volvió el ícono genérico de «IA». Gemini la tomó primero; hoy no es diferenciable.'],
+ ['Microsoft Copilot','Asistente','lazo','Cinta fluida','Lazo continuo multicolor de volumen suave.','Compañía, fluidez','Depende del color y del volumen; en una tinta pierde casi toda su identidad.'],
+ ['Meta AI','Asistente','anillo','Anillo con degradé','Aro de color cambiante.','Presencia, conversación','Una forma mínima sólo funciona con una inversión de medios gigante.'],
+ ['Apple Intelligence','Sistema','lazo','Halo multicolor','Contorno luminoso con degradé de arcoíris.','Magia del sistema','El efecto de luz es el mensaje: imposible de registrar como forma.'],
+ ['xAI · Grok','Laboratorio IA','barra','Glifo mínimo','Barra diagonal o vacío; negro absoluto.','Radicalidad, ruptura','La reducción extrema es potente, pero exige una marca paraguas muy conocida.'],
+ ['Mistral AI','Laboratorio IA','pixel','Monograma pixelado','M de bloques con degradé cálido.','Ingeniería, carácter','Una inicial construida con un sistema propio se vuelve memorable y extensible.'],
+ ['DeepSeek','Laboratorio IA','animal','Animal','Ballena azul de silueta simple.','Profundidad, escala','Las figuras reconocibles se recuerdan rápido, aunque digan poco del producto.'],
+ ['Perplexity','Buscador IA','libro','Lineal geométrico','Glifo de líneas rectas, turquesa.','Conocimiento, respuestas','La geometría lineal da precisión, pero tiende a volverse frágil en tamaños chicos.'],
+ ['Cohere','Laboratorio IA','blobs','Formas orgánicas','Manchas superpuestas de varios colores.','Colaboración, lenguaje','Lo orgánico se siente cálido pero se confunde con muchas marcas de bienestar.'],
+ ['Hugging Face','Comunidad IA','cara','Emoji · mascota','Carita sonriente con manos.','Comunidad, cercanía','Un personaje como logo construye cariño enorme en comunidades técnicas.'],
+ ['Midjourney','Imagen IA','barco','Figurativo','Velero de líneas simples.','Exploración, viaje','Una metáfora poética funciona cuando el producto es aspiracional.'],
+ ['ElevenLabs','Voz IA','barras','Glifo de función','Dos barras verticales.','Voz, pausa','Dos formas mínimas que «hacen» algo: un glifo funcional se vuelve marca.'],
+ ['Cursor','Código IA','cubo','Geométrico 3D','Cubo isométrico monocromo.','Construcción, código','La geometría sólida transmite solidez y producto «serio».'],
+ ['Replit','Desarrollo','bloques','Módulos','Bloques escalonados naranjas.','Construir, crear','Los módulos expresan construcción, un territorio cercano al nuestro.'],
+ ['Lovable','Apps con IA','corazon','Emocional','Corazón con degradé cálido.','Amor por el producto','Nombra una emoción, no una función. Funciona si el nombre acompaña.'],
+ ['Zapier','Automatización','asterisco','Asterisco','Asterisco de barras naranja.','Conexión, chispa','Automatización con un glifo propio y un color fuerte: muy reconocible.'],
+ ['n8n','Automatización','nodos','Nodos','Diagrama de nodos conectados.','Flujos de trabajo','Dibuja literalmente el producto. Preciso, pero frío y de nicho técnico.'],
+ ['Make','Automatización','trazosM','Monograma de trazos','M formada por trazos inclinados, violeta.','Movimiento, proceso','Una inicial hecha de gestos de movimiento comunica acción.'],
+ ['UiPath','RPA · agentes','caja','Monograma en caja','«Ui» en un recuadro.','Automatización enterprise','La caja da solidez corporativa pero muy poca emoción.'],
+ ['Salesforce Agentforce','Agentes','nube','Personaje y paraguas','Personajes ilustrados bajo la nube de Salesforce.','Agentes amigables','El único que une agente y cercanía, pero con un personaje infantil y desde una marca paraguas.'],
+ ['Vercel','Tech referente','triangulo','Primitivo geométrico','Triángulo negro.','Velocidad, despliegue','Una figura primitiva con dirección: máxima síntesis.'],
+ ['Linear','Tech referente','lineas','Geométrico rayado','Círculo con líneas diagonales.','Velocidad, foco','Movimiento sugerido con muy poco; estética de producto premium.']
+];
+document.getElementById('benchTable').innerHTML='<tr><th>Marca</th><th></th><th>Familia</th><th>Forma</th><th>Comunica</th><th>Lección para BGenAI</th></tr>'+
+ BENCH.map(b=>`<tr><td>${b[0]}<div class="mono" style="font-size:10px;margin-top:4px;text-transform:none;letter-spacing:.02em">${b[1]}</div></td><td><div class="pic">${pic(b[2])}</div></td><td>${b[3]}</td><td>${b[4]}</td><td>${b[5]}</td><td>${b[6]}</td></tr>`).join('');
+
+/* ================= MAPA ================= */
+const MAP=[['OpenAI',25,30],['Claude',30,86],['Gemini',18,56],['Copilot',40,72],['Meta AI',26,62],['Apple Intelligence',12,70],['Grok',36,10],['Mistral',44,36],['DeepSeek',30,48],['Perplexity',38,24],['Cohere',22,78],['Hugging Face',46,94],['Midjourney',14,44],['ElevenLabs',56,22],['Cursor',70,12],['Replit',72,46],['Lovable',38,90],['Zapier',80,40],['n8n',86,30],['Make',76,26],['UiPath',90,16],['Agentforce',64,72],['Vercel',62,5],['Linear',58,15],['Qwen',20,36]];
+const m=document.getElementById('map');
+MAP.forEach(([n,x,y])=>{const d=document.createElement('div');d.className='dot';d.style.left=(x*.9+5)+'%';d.style.bottom=(y*.86+5)+'%';d.innerHTML='<i></i>'+n;m.appendChild(d)});
+const me=document.createElement('div');me.className='dot me';me.style.left=(28*.9+5)+'%';me.style.bottom=(33*.86+5)+'%';me.innerHTML='<i></i>BGenAI hoy';m.appendChild(me);
+const goal=document.createElement('div');goal.className='dot';goal.style.left=(80*.9+5)+'%';goal.style.bottom=(78*.86+5)+'%';goal.style.color='#B2F326';goal.style.fontWeight='700';goal.innerHTML='<i style="background:#B2F326;box-shadow:0 0 0 5px rgba(178,243,38,.2)"></i>BGenAI objetivo';m.appendChild(goal);
+
+/* ================= FAMILIAS ================= */
+const FAM=[
+ ['roseton','Rotacional','OpenAI, Qwen, BGenAI actual y miles de logos de banco.',95],
+ ['chispa','Chispa y estrella','Gemini, Claude, el ícono genérico de «IA».',92],
+ ['lazo','Blob, lazo y halo','Copilot, Meta AI, Apple Intelligence.',75],
+ ['nodos','Red de nodos','n8n y la mayoría de los bancos de imágenes «tech».',80],
+ ['pixel','Monograma','Mistral, Make, UiPath. Explica el nombre pero no construye ícono.',55],
+ ['cara','Personaje','Hugging Face, DeepSeek, Agentforce.',35],
+ ['triangulo','Primitivas con gesto','Vercel, Linear. Formas básicas con movimiento: casi nadie en IA.',15]
+];
+document.getElementById('families').innerHTML=FAM.map(f=>`<div class="card"><div class="pic" style="width:56px;height:56px">${pic(f[0],'#E6E6F0',34)}</div><h4 class="mt">${f[1]}</h4><p>${f[2]}</p><div class="sat"><i style="width:${f[3]}%;background:${f[3]>70?'#ff8a8a':f[3]>40?'#e8c15a':'#B2F326'}"></i></div><span class="mono" style="font-size:10px">Saturación ${f[3]>70?'alta':f[3]>40?'media':'baja'}</span></div>`).join('')+
+ `<div class="card" style="border-color:rgba(178,243,38,.4)"><h4>Conclusión</h4><p>La oportunidad está en las <strong>primitivas con gesto</strong>: formas básicas (círculo, cuarto de círculo, barra) con un movimiento propio. Es el lenguaje de Vercel o Linear, y en IA está libre.</p></div>`;
+
+/* ================= EXPLORACIÓN ================= */
+const SK=[
+ ['B tipográfica','<text x="64" y="104" text-anchor="middle" font-family="Archivo Black" font-size="112" fill="#E6E6F0">B</text>','Ronda 1: letra'],
+ ['B play','<g transform="translate(2,0)"><rect x="20" y="14" width="20" height="100" rx="5" fill="#E6E6F0"/><polygon points="53,19 53,55 88,37" fill="#E6E6F0" stroke="#E6E6F0" stroke-width="10" stroke-linejoin="round"/><polygon points="53,73 53,109 96,91" fill="#E6E6F0" stroke="#E6E6F0" stroke-width="10" stroke-linejoin="round"/></g>','Ronda 1: letra + ícono'],
+ ['Chispa → bloque','<path d="M64 8 C66 44 44 62 8 64 C34 66 40 74 40 96 L40 104 Q40 112 48 112 L104 112 Q112 112 112 104 L112 48 Q112 40 104 40 L96 40 C74 40 66 34 64 8Z" fill="#E6E6F0"/>','Idea buena, forma torpe'],
+ ['Espiral','<g transform="translate(12,16)"><path d="M64 56 A8 8 0 0 1 72 64 A16 16 0 0 1 56 80 A24 24 0 0 1 32 56 A40 40 0 0 1 72 16" fill="none" stroke="#E6E6F0" stroke-width="13" stroke-linecap="round"/></g>','Se lee «6» o «G»'],
+ ['Cápsula guiño','<rect x="12" y="36" width="104" height="56" rx="28" fill="#E6E6F0"/><circle cx="48" cy="64" r="9" fill="#131315"/><path d="M70 68 Q80 54 90 68" fill="none" stroke="#131315" stroke-width="8" stroke-linecap="round"/>','Emoji, poco serio'],
+ ['Interruptor','<rect x="12" y="34" width="104" height="60" rx="30" fill="#E6E6F0"/><circle cx="84" cy="64" r="20" fill="#131315"/><circle cx="84" cy="64" r="12" fill="#E6E6F0"/>','Ícono de interfaz'],
+ ['Luna y punto','<path d="M62 20 A46 46 0 1 0 107 76 A36 36 0 0 1 62 20Z" fill="#E6E6F0"/><circle cx="82" cy="50" r="13" fill="#E6E6F0"/>','Se lee «noche»'],
+ ['Trinidad','<circle cx="64" cy="46" r="26" fill="#E6E6F0"/><circle cx="83" cy="79" r="26" fill="#E6E6F0"/><circle cx="45" cy="79" r="26" fill="#E6E6F0"/>','Nube, trébol'],
+ ['Marco chispa','<path d="M16 36 Q16 16 36 16 H92 Q112 16 112 36 V92 Q112 112 92 112 H36 Q16 112 16 92Z M64 16 C64 56 72 64 112 64 C72 64 64 72 64 112 C64 72 56 64 16 64 C56 64 64 56 64 16Z" fill="#E6E6F0" fill-rule="evenodd"/>','Gemini en una caja'],
+ ['Cometa','<path d="M12 64 C40 42 58 38 78 38 A26 26 0 0 1 78 90 C58 90 40 86 12 64Z" fill="#E6E6F0"/>','Gota, pez'],
+ ['Punto y arco','<path d="M26 62 A38 38 0 0 0 102 62" fill="none" stroke="#E6E6F0" stroke-width="16" stroke-linecap="round"/><circle cx="64" cy="32" r="13" fill="#E6E6F0"/>','Smiley, ícono de persona'],
+ ['Escalón','<rect x="18" y="58" width="52" height="52" rx="16" fill="#E6E6F0"/><rect x="58" y="18" width="52" height="52" rx="16" fill="#E6E6F0"/>','Genérico'],
+ ['Tres puntos','<circle cx="26" cy="88" r="9" fill="#E6E6F0" opacity=".5"/><circle cx="54" cy="70" r="14" fill="#E6E6F0" opacity=".75"/><circle cx="90" cy="46" r="22" fill="#E6E6F0"/>','«Escribiendo…» de chat'],
+ ['Semilla con cola','<path d="M16 16 C44 40 56 48 70 48 L84 48 C99 48 112 61 112 76 L112 84 C112 99 99 112 84 112 L76 112 C61 112 48 99 48 84 L48 70 C48 56 40 44 16 16Z" fill="#E6E6F0"/>','Renacuajo'],
+ ['Bolsa con punta','<path d="M48 22 L72 22 C82 22 92 16 112 4 C100 24 106 36 106 56 L106 80 C106 96 96 106 80 106 L48 106 C32 106 22 96 22 80 L22 48 C22 32 32 22 48 22Z" fill="#E6E6F0"/>','Globo de diálogo'],
+ ['Hoja','<path d="M20 108 C20 60 50 24 108 20 C104 78 68 108 20 108Z" fill="#E6E6F0"/>','Marca ecológica'],
+ ['Brote','<path d="M64 110 C40 90 26 60 30 22 C58 36 70 70 64 110Z M64 110 C88 90 102 60 98 22 C70 36 58 70 64 110Z" fill="#E6E6F0"/>','Tulipán, letra V'],
+ ['Chispa con cuerpo','<path d="M64 6 C66 46 72 56 84 58 C102 58 120 66 122 64 C104 70 92 72 84 74 C84 100 74 112 64 122 C62 84 56 70 6 64 C46 62 62 50 64 6Z" fill="#E6E6F0"/>','Demasiado Gemini'],
+ ['Ciclo','<path d="M96 40 A40 40 0 1 0 104 72" fill="none" stroke="#E6E6F0" stroke-width="18" stroke-linecap="round"/><circle cx="64" cy="64" r="12" fill="#E6E6F0"/>','Se lee «C»'],
+ ['Cápsula partida','<path d="M38 36 H75 L46 92 H38 A28 28 0 0 1 38 36Z M83 36 H90 A28 28 0 0 1 90 92 H54Z" fill="#E6E6F0"/>','Pastilla, remedio'],
+ ['Pasos','<rect x="30" y="18" width="34" height="58" rx="17" fill="#E6E6F0" transform="rotate(20 47 47)"/><rect x="64" y="52" width="34" height="58" rx="17" fill="#E6E6F0" transform="rotate(20 81 81)"/>','Pastillas, comillas'],
+ ['Ojo','<path d="M8 64 C30 30 98 30 120 64 C98 98 30 98 8 64Z" fill="#E6E6F0"/><circle cx="76" cy="64" r="16" fill="#131315"/>','Vigilancia, CBS'],
+ ['Visor','<rect x="10" y="40" width="108" height="48" rx="24" fill="#E6E6F0"/><rect x="44" y="52" width="12" height="24" rx="6" fill="#131315"/><rect x="72" y="52" width="12" height="24" rx="6" fill="#131315"/>','Enchufe, hocico'],
+ ['Guijarro','<path d="M30 96 C10 72 24 30 62 20 C98 12 120 40 110 70 C100 100 52 120 30 96Z" fill="#E6E6F0"/><circle cx="80" cy="50" r="10" fill="#131315"/>','Pájaro, huevo'],
+ ['Flor','<path d="M64 14 C80 14 84 34 80 44 C92 36 114 40 114 58 C114 76 92 78 82 72 C88 84 84 112 64 112 C44 112 40 84 46 72 C36 78 14 76 14 58 C14 40 36 36 48 44 C44 34 48 14 64 14Z" fill="#E6E6F0"/>','Trébol, rotacional'],
+ ['Semicírculo + bloque','<g transform="rotate(-30 64 64)"><path d="M22 60 A42 42 0 0 1 106 60Z" fill="#E6E6F0" transform="translate(-10,0)"/><path d="M22 68 H106 V92 Q106 108 90 108 H38 Q22 108 22 92Z" fill="#E6E6F0" transform="translate(10,0)"/></g>','Pierde la síntesis'],
+ ['Círculo en tres','<g transform="rotate(-35 64 64)"><path d="M22 52 A42 42 0 0 1 106 52Z" fill="#E6E6F0" transform="translate(-12,-4)"/><rect x="22" y="58" width="84" height="12" fill="#E6E6F0"/><path d="M22 76 A42 42 0 0 0 106 76Z" fill="#E6E6F0" transform="translate(12,4)"/></g>','Sobra una pieza'],
+ ['Estela','<path d="M16 96 C40 96 70 82 86 50" fill="none" stroke="#E6E6F0" stroke-width="14" stroke-linecap="round"/><circle cx="94" cy="36" r="17" fill="#E6E6F0"/>','Fósforo, alfiler'],
+ ['Círculo desfasado','<path d="M14 60 A40 40 0 0 1 94 60Z M26 68 A40 40 0 0 0 106 68Z" fill="#E6E6F0"/>','Sigue → A','ok'],
+ ['Rampa y pelota','<path d="M16 112 L16 40 A72 72 0 0 1 88 112Z" fill="#E6E6F0"/><circle cx="96" cy="32" r="18" fill="#E6E6F0"/>','Llegó a la v0.3 como B'],
+ ['Dominó','<rect x="21" y="30" width="18" height="74" rx="9" fill="#E6E6F0"/><rect x="49" y="30" width="18" height="74" rx="9" fill="#E6E6F0" transform="rotate(18 58 104)"/><rect x="79" y="30" width="18" height="74" rx="9" fill="#E6E6F0" transform="rotate(40 88 104)"/>','Llegó a la v0.3 como C'],
+ ['Hélice','<path d="M64 64 C60 40 72 14 96 14 C112 14 116 30 104 42 C92 54 76 60 64 64Z M64 64 C68 88 56 114 32 114 C16 114 12 98 24 86 C36 74 52 68 64 64Z" fill="#E6E6F0"/>','Ronda 2: rotacional'],
+ ['Bisagra','<path d="M24 104 L104 104 L104 24Z" fill="#E6E6F0" transform="translate(4,4)"/><path d="M24 104 L24 24 L104 24Z" fill="#E6E6F0" transform="rotate(-14 24 104) translate(-4,-4)"/>','Filoso, frío'],
+ ['Semicírculos','<path d="M14 100 A30 30 0 0 1 74 100Z" fill="#E6E6F0"/><path d="M54 64 A30 30 0 0 1 114 64Z" fill="#E6E6F0"/>','Colinas, paisaje'],
+ ['Arco y pelota','<path d="M16 108 A48 48 0 0 1 112 108Z" fill="#E6E6F0"/><circle cx="64" cy="30" r="16" fill="#E6E6F0"/>','Ícono de usuario'],
+ ['Encastre','<mask id="skE"><rect width="128" height="128" fill="#fff"/><circle cx="104" cy="24" r="40" fill="#000"/></mask><rect x="20" y="24" width="84" height="84" rx="12" fill="#E6E6F0" mask="url(#skE)"/><path d="M104 24 V58 A34 34 0 0 1 70 24Z" fill="#E6E6F0" transform="translate(9,-9)"/>','Sigue → D','ok'],
+ ['Cuadrado partido',SYM.e(NIE),'Nuevo → E','ok'],
+ ['Cuadrado de base recta',SYM.f(NIE),'Nuevo → F','ok']
+];
+document.getElementById('sketches').innerHTML=SK.map(s=>`<div class="tile" style="background:#15151f;${s[3]?'border-color:rgba(178,243,38,.55)':''};padding:14px;gap:8px"><svg viewBox="0 0 128 128" width="74" height="74" style="${s[3]?'':'opacity:.55'}">${s[1]}</svg><div style="font-size:12.5px;font-weight:700;color:var(--niebla);text-align:center">${s[0]}</div><span class="mono" style="font-size:9.5px;text-transform:none;letter-spacing:.02em;color:${s[3]?'#B2F326':'#ff8a8a'};text-align:center">${s[2]}</span></div>`).join('');
+
+/* ================= COLOR ================= */
+const COL=[['ChatGPT','#0A0A0C','Negro'],['Claude','#D97757','Terracota'],['Gemini','linear-gradient(120deg,#4285F4,#9B72CB,#D96570)','Azul → violeta'],['Copilot','conic-gradient(#2a8cff,#22c39b,#f7c948,#ff6b6b,#2a8cff)','Multicolor'],['Perplexity','#20808D','Turquesa'],['Mistral','linear-gradient(120deg,#FFD800,#FA500F)','Amarillo → naranja'],['Meta AI','linear-gradient(120deg,#0668E1,#A033FF)','Azul → violeta'],['DeepSeek','#4D6BFE','Azul'],['Zapier','#FF4F00','Naranja'],['Hugging Face','#FFD21E','Amarillo'],['ElevenLabs','#0A0A0C','Negro'],['BGenAI','linear-gradient(120deg,#0AB6BC,#B2F326)','Cian → Lima · libre']];
+document.getElementById('colors').innerHTML=COL.map(c=>`<div><div style="aspect-ratio:1;border-radius:14px;background:${c[1]};border:1px solid var(--line);${c[0]==='BGenAI'?'box-shadow:0 0 0 2px #B2F326':''}"></div><div style="font-weight:700;font-size:13px;margin-top:8px">${c[0]}</div><span class="mono" style="font-size:10px;text-transform:none;letter-spacing:.02em">${c[2]}</span></div>`).join('');
+
+/* ================= CONCEPTOS ================= */
+const GRID=()=>{let s='';for(let i=0;i<=128;i+=8)s+=`<line x1="${i}" y1="0" x2="${i}" y2="128" stroke="#2a2a3a" stroke-width=".4"/><line x1="0" y1="${i}" x2="128" y2="${i}" stroke="#2a2a3a" stroke-width=".4"/>`;return s};
+const G='stroke="#0AB6BC" stroke-width=".7" fill="none" stroke-dasharray="2 2"';
+const T=(x,y,t)=>`<text x="${x}" y="${y}" fill="#0AB6BC" font-family="JetBrains Mono" font-size="3.6">${t}</text>`;
+const vr=(k,p)=>DRAW[k](p,'#E6E6F0');
+const VAR={
+ a:[['A1 · Base','Corte a 30°, corte 6, desfase ¼ R. La forma elegida en la v0.3.',vr('a')],['A4 · Corte abierto','Corte 9 y desfase 12: la separación se ve antes y aguanta mejor en chico.',vr('a',{cut:9,off:12})],['A5 · Puntas suaves','Las cuatro puntas del corte se redondean: menos filo, más cercana.',vr('a',{p:5})]],
+ d:[['D1 · Base','La pieza sale en diagonal, separada 9. La forma elegida en la v0.3.',vr('d')],['D4 · Más aire','Mordida 44, pieza 33 y salida 11: la pieza se despega con claridad.',vr('d',{m:44,r:33,out:11})],['D5 · Esquina pareja','La punta de la pieza toma el mismo radio 12 que el bloque: al encajar, completa la forma exacta.',vr('d',{q:12})]],
+ e:[['E1 · Puntas firmes','Radio 14, la del boceto. Se lee claramente como un cuadrado girado.',vr('e',{r:14})],['E2 · Un cuarto','Radio 20, un cuarto del lado. Equilibrio entre bloque y suavidad.',vr('e')],['E3 · Muy redondeada','Radio 28: se ablanda y se acerca al círculo de A.',vr('e',{r:28})]],
+ f:[['F1 · Cuatro puntas iguales','También se redondea la base. Las dos mitades son idénticas, giradas 180°.',vr('f',{rb:18})],['F2 · Base recta','Cabeza redondeada y base plana, con ángulos rectos. La versión pedida.',vr('f')],['F3 · Base apenas suavizada','Radio 6 en la base y corte 8: conserva el apoyo y pierde dureza.',vr('f',{rb:6,cut:8})]]
+};
+const vsvg=(v,c,z)=>`<svg viewBox="0 0 128 128" width="${z}" height="${z}">${v.split('#E6E6F0').join(c)}</svg>`;
+const CONCEPTS=[
+ {k:'a',id:'cA',n:'09',name:'Desfase',fam:'Geométrico partido',letter:'A',
+  idea:'Un círculo que se parte y se pone en marcha.',
+  story:'Un círculo, un corte en diagonal y las dos mitades corridas sobre ese corte. El círculo es el trabajo completo; el desfase es el instante en que algo se mueve: la mitad de abajo avanza. No es un ícono de nada, pero se siente en movimiento. Con el tiempo, esa forma va a decir «BGenAI» como la chispa dice «Gemini».',
+  reads:['El momento en que el pedido pasa a ser un hecho','Vos y el agente: dos mitades de un mismo trabajo','La IA que corta camino','Avance: la mitad que sube hacia adelante'],
+  iters:[
+   ['Círculo partido horizontal','Las mitades corridas en horizontal. Se lee como «igual» o como una hamburguesa: plano, sin dirección.','<path d="M14 60 A40 40 0 0 1 94 60Z M26 68 A40 40 0 0 0 106 68Z" fill="#E6E6F0"/>'],
+   ['En diagonal','Giramos el corte. Aparece la dirección: la mitad de abajo «sube». Pero el corte era muy ancho y el desfase muy chico.','<g transform="rotate(-35 64 64)"><path d="M22 58 A42 42 0 0 1 106 58Z" fill="#E6E6F0" transform="translate(-9,0)"/><path d="M22 70 A42 42 0 0 0 106 70Z" fill="#E6E6F0" transform="translate(9,0)"/></g>'],
+   ['30°, corte fino, desfase ¼ R','El corte sigue los 30° del degradé de marca, se afina a 6/128 y el desfase sube a 11/128: la forma se mantiene como un círculo y a la vez se mueve.',null]],
+  guides:()=>`${GRID()}<circle cx="64" cy="64" r="44" ${G}/><g transform="rotate(-30 64 64)"><line x1="0" y1="64" x2="128" y2="64" ${G}/><line x1="53" y1="0" x2="53" y2="128" ${G}/><line x1="75" y1="0" x2="75" y2="128" ${G}/></g><circle cx="64" cy="64" r="1.6" fill="#0AB6BC"/>${T(4,10,'R = 44 · círculo base')}${T(96,40,'30°')}${T(4,124,'desfase ±11 = ¼ R · corte 6')}`,
+  notes:[['R','Unidad: radio del círculo = 44/128.'],['01','Corte a 30°: el mismo ángulo del degradé de marca de 120°.'],['02','Ancho del corte: 6/128 (≈ R/7). En la versión small, 9/128.'],['03','Desfase: cada mitad se corre ¼ R sobre la línea del corte, en sentidos opuestos.'],['04','Nada más: dos medios círculos exactos. Se dibuja de memoria.']],
+  motion:'Las dos mitades se juntan en un círculo entero (la tarea), se separan y la de abajo avanza (el agente la ejecuta). Es la carga, el «pensando» y el cierre de cada video.',
+  pros:['Máxima síntesis: un círculo y un corte','Silueta inédita en la categoría','Funciona igual en positivo y en negativo, sin retoques','Animación propia y muy clara'],
+  cons:['Abstracto: el significado se construye con la comunicación, como en Gemini','Hasta 24 px necesita la versión small para que el corte no se cierre'],
+  bgen:'El visor va recto en el centro, sobre el corte, y une las dos mitades. La inclinación del cuerpo le da actitud de avance aunque mire de frente.'},
+ {k:'d',id:'cD',n:'10',name:'Encastre',fam:'Bloque y pieza',letter:'D',
+  idea:'La pieza que faltaba.',
+  story:'Un bloque sólido al que le falta una esquina, y esa esquina, un cuarto de círculo, saliendo en diagonal. El bloque es tu empresa, con sus sistemas y su forma de trabajar; la pieza es BGenAI, que encaja justo ahí. También se lee al revés: la pieza que el agente saca del bloque es la tarea que te resuelve. Es el mismo lenguaje del Desfase (una forma partida en movimiento), pero con la solidez del cuadrado.',
+  reads:['La pieza que encaja en tu empresa','Integración: se conecta a tus sistemas','Una tarea que sale resuelta','Solidez: un bloque, una plataforma'],
+  iters:[
+   ['Pieza redonda','La mordida con una pelota afuera. Se leía como el globito de notificaciones de una app.','<path d="M18 40 Q18 26 32 26 H64 A38 38 0 0 0 102 64 V96 Q102 110 88 110 H32 Q18 110 18 96Z" fill="#E6E6F0"/><circle cx="104" cy="24" r="16" fill="#E6E6F0"/>'],
+   ['Esquina plegada','Probamos plegar la esquina. Se leía como el ícono de un documento.','<path d="M20 20 H76 L108 52 V108 H20Z" fill="#E6E6F0"/><path d="M82 14 L114 46 L82 46Z" fill="#E6E6F0"/>'],
+   ['Mordida y cuarto de círculo','La pieza es exactamente el cuarto de círculo que falta (radio 34 dentro de una mordida de 40) y sale en diagonal.',null]],
+  guides:()=>`${GRID()}<rect x="20" y="24" width="84" height="84" ${G}/><circle cx="104" cy="24" r="40" ${G}/><circle cx="113" cy="15" r="34" ${G}/><line x1="20" y1="108" x2="124" y2="4" ${G}/>${T(22,120,'bloque 84 · radio 12')}${T(60,64,'mordida r 40')}${T(70,8,'pieza r 34 · sale 9 a 45°')}`,
+  notes:[['01','Bloque de 84 × 84 con esquinas de radio 12.'],['02','Mordida: cuarto de círculo de radio 40 centrado en la esquina superior derecha.'],['03','Pieza: cuarto de círculo de radio 34. Si estuviera en su lugar, dejaría un aire parejo de 6.'],['04','La pieza sale 9 sobre la diagonal de 45°.']],
+  motion:'La pieza entra, encaja con un pequeño rebote y vuelve a salir. Sirve como «conectando», «listo» y como transición entre escenas.',
+  pros:['Muy sólido y serio: el más corporativo','Excelente a 16 px y en un avatar','Cuenta la integración, uno de los diferenciales del producto','Misma familia formal que el Desfase'],
+  cons:['El cuadrado es una forma común: la identidad depende de la mordida','Menos gesto de acción que A y E','Hay que verificar que no se parezca a marcas de software con «pieza de rompecabezas»'],
+  bgen:'El visor va en la parte baja del bloque, entero, sin tocar la mordida: en la primera prueba se superponía con el hueco. La pieza queda libre y funciona como una oreja o un brazo que saluda.'},
+ {k:'e',id:'cE',n:'11',name:'Desfase cuadrado',fam:'Geométrico partido',letter:'E',
+  idea:'Un bloque que se parte y se pone en marcha.',
+  story:'Es el gesto del Desfase aplicado a un cuadrado de puntas redondeadas: el mismo corte a 30°, el mismo aire y el mismo corrimiento. El cuadrado trae la idea de plataforma, de sistema, de algo construido; el desfase lo pone a trabajar. Toma el movimiento de A y la solidez de D.',
+  reads:['Una plataforma que ejecuta','Dos bloques que trabajan juntos','Solidez en movimiento','Avance: la mitad de abajo sale hacia adelante'],
+  iters:[
+   ['Semicírculo y bloque','En la exploración de la v0.3 probamos mezclar medio círculo con medio bloque. Dos lenguajes en una forma: perdía la síntesis.','<g transform="rotate(-30 64 64)"><path d="M22 60 A42 42 0 0 1 106 60Z" fill="#E6E6F0" transform="translate(-10,0)"/><path d="M22 68 H106 V92 Q106 108 90 108 H38 Q22 108 22 92Z" fill="#E6E6F0" transform="translate(10,0)"/></g>'],
+   ['Dos medios cuadrados','Las dos mitades iguales, con radio 14. Aparece el concepto, pero todavía se siente como una caja girada.',DRAW.e({r:14},'#E6E6F0')],
+   ['Radio de un cuarto del lado','Con radio 20 sobre un lado de 80, la forma ocupa casi la misma superficie que el círculo de A: pesan igual y las puntas acompañan el movimiento.',null]],
+  guides:()=>`${GRID()}<g transform="rotate(-30 64 64)"><rect x="24" y="24" width="80" height="80" rx="20" ${G}/><line x1="-4" y1="64" x2="132" y2="64" ${G}/><line x1="53" y1="8" x2="53" y2="120" ${G}/><line x1="75" y1="8" x2="75" y2="120" ${G}/></g><circle cx="64" cy="64" r="1.6" fill="#0AB6BC"/>${T(4,10,'lado 80 · radio 20')}${T(108,30,'30°')}${T(4,124,'desfase ±11 · corte 6')}`,
+  notes:[['01','Cuadrado base de 80 × 80, girado 30° igual que el corte.'],['02','Radio de las puntas: 20, exactamente ¼ del lado.'],['03','Corte de 6/128 por el centro. En la versión small, 9/128.'],['04','Desfase: cada mitad se corre 11 sobre la línea del corte, igual que en A.'],['05','Las cuatro puntas del corte quedan rectas: ahí está el gesto.']],
+  motion:'Las dos mitades se juntan en un cuadrado entero, se separan y la de abajo avanza. Es la misma animación de A, con más peso.',
+  pros:['Suma solidez al gesto de A','Más carácter: no hay un círculo de por medio','El radio de ¼ del lado es una regla fácil de reproducir','Se lleva bien con las tarjetas y los bloques del producto'],
+  cons:['Silueta más compleja que la de A: cuatro puntas curvas y cuatro rectas','Es la más ancha de las cuatro y se achica más dentro de un ícono','Cuenta lo mismo que A: elegirla es una decisión de carácter, no de idea'],
+  bgen:'El visor va recto en el centro, como en A. El cuerpo tiene más hombro y BGen se ve más robusto.'},
+ {k:'f',id:'cF',n:'12',name:'Base recta',fam:'Geométrico partido',letter:'F',
+  idea:'Un bloque bien apoyado que se abre para avanzar.',
+  story:'El cuadrado queda derecho, sin girar. La mitad de arriba tiene las puntas redondeadas y la de abajo termina en una base plana, con ángulos rectos. El corte a 30° cruza la forma y las mitades se corren sobre él. Es el concepto más estable: primero se lee el apoyo y después el movimiento.',
+  reads:['Una base firme: 25 años de Bizit','Lo de arriba se mueve, lo de abajo sostiene','Un bloque que se abre','Estabilidad antes que velocidad'],
+  iters:[
+   ['El cuadrado, sin girar','Partimos de E y lo enderezamos, con las cuatro puntas iguales. Gana estabilidad, pero flota: no tiene un abajo claro.',DRAW.f({rb:18},'#E6E6F0')],
+   ['Base recta, con más corrimiento','La base pasa a ser plana y aparece el apoyo. Con un desfase de 14, la mitad de abajo se despegaba demasiado y se perdía el cuadrado.',DRAW.f({off:14},'#E6E6F0')],
+   ['Base recta, desfase 9','Con el desfase en 9 las mitades vuelven a leerse como una sola forma, bien apoyada.',null]],
+  guides:()=>`${GRID()}<rect x="24" y="24" width="80" height="80" ${G}/><circle cx="42" cy="42" r="18" ${G}/><circle cx="86" cy="42" r="18" ${G}/><line x1="4" y1="98.6" x2="124" y2="29.4" ${G}/><circle cx="64" cy="64" r="1.6" fill="#0AB6BC"/>${T(4,10,'lado 80 · radio superior 18')}${T(110,24,'30°')}${T(4,124,'desfase ±9 · corte 6 · base sin radio')}`,
+  notes:[['01','Cuadrado base de 80 × 80, sin girar.'],['02','Radio 18 sólo en las puntas de arriba; la base va en ángulo recto.'],['03','Corte a 30° de 6/128 por el centro. En la versión small, 9/128.'],['04','Desfase: cada mitad se corre 9 sobre la línea del corte, 2 menos que en A y E, para que no se desarme.'],['05','La base plana queda paralela a la línea del nombre en el lockup.']],
+  motion:'La base queda quieta y la mitad de arriba se desliza sobre el corte hasta cerrar el bloque, y vuelve a abrirse.',
+  pros:['La más estable: tiene un arriba y un abajo claros','Se alinea bien con el nombre en el lockup','Es la más compacta de las tres formas partidas','Transmite respaldo y seriedad'],
+  cons:['La cabeza curva, la diagonal y la base plana pueden leerse como un «2»','Mezcla puntas curvas y rectas: es la menos sintética','El gesto de avance se siente menos que en A y E','El parecido con un número complica el registro: hay que revisarlo primero'],
+  bgen:'El visor va recto en el centro. La base plana funciona como hombros y BGen se ve apoyado, casi un busto.'}
+];
+const BG=[['Noche','#131315','#E6E6F0'],['Índigo','#13131F','#E6E6F0'],['Blanco','#FFFFFF','#0A0A0C'],['Niebla','#E6E6F0','#0A0A0C'],['Degradé','linear-gradient(120deg,#0AB6BC,#B2F326)','#0A0A0C'],['Lima','#B2F326','#0A0A0C']];
+const VIS={a:[64,64,66],d:[60,78,60],e:[64,64,66],f:[64,64,66]};
+const ojo=(x,y,w,h,t='')=>`<rect class="ojo" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="${LIM}" ${t}/>`;
+const CARA={
+ normal:(x,y)=>ojo(x-10,y,8,16)+ojo(x+10,y,8,16),
+ pensando:(x,y)=>ojo(x-4,y-4,8,10)+ojo(x+16,y-4,8,10),
+ ejecutando:(x,y)=>[-9,9].map(d=>`<path d="M${x+d-3} ${y-7}l7 7l-7 7" fill="none" stroke="${LIM}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join(''),
+ listo:(x,y)=>[-12,12].map(d=>`<path d="M${x+d-6} ${y+4}q6 -11 12 0" fill="none" stroke="${LIM}" stroke-width="5" stroke-linecap="round"/>`).join(''),
+ hablando:(x,y)=>ojo(x-12,y-4,8,11)+ojo(x+12,y-4,8,11)+`<path d="M${x-6} ${y+6}q6 5 12 0" fill="none" stroke="${LIM}" stroke-width="3" stroke-linecap="round"/>`,
+ pausa:(x,y)=>ojo(x-11,y+2,12,4)+ojo(x+11,y+2,12,4)};
+const ESTADOS=[['normal','Atento'],['pensando','Pensando'],['ejecutando','Ejecutando'],['listo','Listo'],['hablando','Hablando'],['pausa','En pausa']];
+function bgen(k,z,e='normal',cls=''){const [x,y,w]=VIS[k];return `<svg class="${cls}" viewBox="0 0 128 128" width="${z}" height="${z}">${SYM[k](NIE)}<rect x="${x-w/2}" y="${y-15}" width="${w}" height="30" rx="15" fill="${NEG}"/>${CARA[e](x,y)}</svg>`}
+document.getElementById('concepts').innerHTML=CONCEPTS.map(o=>`
+<section id="${o.id}">
+ <div class="wrap">
+  <span class="sec-n">${o.n} · CONCEPTO ${o.letter}</span>
+  <div class="concept-head">
+   <div>
+    <span class="tag">${o.fam}</span>
+    <h2 class="mt" style="font-size:clamp(48px,6vw,88px)">${o.name}</h2>
+    <p class="lead">${o.idea}</p>
+    <hr class="f">
+    <p>${o.story}</p>
+    <div class="grid g2 mt">${o.reads.map((r,i)=>`<div class="card" style="padding:16px 18px"><span class="mono" style="font-size:10px">Lectura ${i+1}</span><div style="font-weight:700;margin-top:4px;font-size:15px">${r}</div></div>`).join('')}</div>
+   </div>
+   <div class="hero-sym">${svg(o.k,NIE,300)}<span class="mono">Símbolo · Niebla sobre Noche</span></div>
+  </div>
+
+  <div class="grid g3 mt">
+   <div class="tile" style="background:#0A0A0C;aspect-ratio:1.4">${svg(o.k,NIE,120)}<span class="mono">Negativo sobre Negro</span></div>
+   <div class="tile" style="background:var(--grad);aspect-ratio:1.4">${svg(o.k,NEG,120)}<span class="mono" style="color:#0A0A0C">Negro sobre degradé</span></div>
+   <div class="tile" style="background:#fff;aspect-ratio:1.4">${svg(o.k,NEG,120)}<span class="mono" style="color:#6A6A90">Positivo</span></div>
+  </div>
+
+  <h3 class="mt2">Desarrollo: del boceto al símbolo</h3>
+  <div class="iters mt">${o.iters.map((it,i)=>`<div class="iter ${i===2?'final':''}"><div class="box"><svg viewBox="0 0 128 128" width="140" height="140">${it[2]||SYM[o.k](NIE)}</svg></div><span class="mono">Iteración ${i+1}${i===2?' · elegida':''}</span><h4 class="mt" style="margin-top:8px">${it[0]}</h4><p>${it[1]}</p></div>`).join('')}</div>
+
+  <h3 class="mt2">Variantes para refinar</h3>
+  <p>Tres versiones del mismo concepto para elegir la que pasa a la iteración final.${"ad".includes(o.k)?" La base viene de la v0.3; las otras dos son nuevas.":""}</p>
+  <div class="iters mt">${VAR[o.k].map((v,i)=>`<div class="iter"><div class="box">${vsvg(v[2],NIE,140)}</div><div style="display:flex;gap:14px;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:10px;margin-bottom:14px">${vsvg(v[2],NEG,16)}${vsvg(v[2],NEG,24)}${vsvg(v[2],NEG,40)}</div><h4>${v[0]}</h4><p>${v[1]}</p></div>`).join('')}</div>
+
+  <h3 class="mt2">Construcción</h3>
+  <div class="grid g2 mt">
+   <div class="constr"><svg viewBox="0 0 128 128" width="100%" style="max-width:460px">${SYM[o.k]('#cfcfdb')}${o.guides()}</svg></div>
+   <div><ul class="notes">${o.notes.map(n=>`<li><b>${n[0]}</b>${n[1]}</li>`).join('')}</ul>
+    <h4 class="mt">Movimiento</h4><p style="font-size:15px">${o.motion}</p>
+    <div class="tile mt" style="background:#0f0f14;height:180px">${sig(o.k,120,'m'+o.k.toUpperCase())}<span class="mono">Animación de referencia</span></div>
+   </div>
+  </div>
+
+  <h3 class="mt2">Escala y silueta</h3>
+  <p>En 16 y 24 px se usa la versión small, con el corte más abierto.</p>
+  <div class="grid g2 mt">
+   <div class="sizes" style="background:var(--noche);border:1px solid var(--line)">${[16,24,32,48,96].map(z=>`<div>${svg(o.k,NIE,z)}<span class="mono">${z}</span></div>`).join('')}</div>
+   <div class="sizes" style="background:#fff">${[16,24,32,48].map(z=>`<div>${svg(o.k,NEG,z)}<span class="mono" style="color:#6A6A90">${z}</span></div>`).join('')}<div><div class="blur">${svg(o.k,NEG,72)}</div><span class="mono" style="color:#6A6A90">Desenfoque</span></div></div>
+  </div>
+
+  <h3 class="mt2">Fondos y aplicaciones</h3>
+  <div class="bgs mt">${BG.map(b=>`<div class="tile" style="background:${b[1]}">${svg(o.k,b[2],64)}<span class="mono" style="color:${b[2]};opacity:.7">${b[0]}</span></div>`).join('')}</div>
+  <div class="apps mt">
+   <div class="tile" style="background:#15151f"><div class="appi" style="background:#0A0A0C;border:1px solid var(--line2)">${sig(o.k,62)}</div><span class="mono">App icon</span></div>
+   <div class="tile" style="background:#15151f"><div class="appi" style="background:var(--indigo);border-radius:50%;border:1px solid var(--line2)">${sig(o.k,56)}</div><span class="mono">Avatar redes</span></div>
+   <div class="tile" style="background:#15151f"><div class="lockup" style="font-size:34px;color:#E6E6F0">${svg(o.k,NIE,38)}BGenAI</div><span class="mono">Lockup negativo</span></div>
+   <div class="tile" style="background:#fff"><div class="lockup" style="font-size:34px;color:#0A0A0C">${svg(o.k,NEG,38)}BGenAI</div><span class="mono" style="color:#6A6A90">Lockup positivo</span></div>
+  </div>
+  <div class="tile mt2 lockup-hero"><div class="lockup" style="font-size:clamp(56px,12.6vw,176px);color:#E6E6F0;gap:.2em">${svg(o.k,NIE,100).replace('width="100" height="100"','width="1.1em" height="1.1em"')}BGenAI</div><span class="mono">Logo completo · negativo sobre Noche</span></div>
+  
+  <h3 class="mt2">El personaje: BGen sobre este símbolo</h3>
+  <p>No es una versión del logo. Es BGen usando el símbolo como cuerpo, con el visor negro y los ojos Lima. ${o.bgen}</p>
+  <div class="bgrow mt">
+   <div class="tile" style="background:#0A0A0C">${bgen(o.k,230,'normal','vivo')}<span class="mono">BGen · ${o.name}</span></div>
+   <div class="bgst">${ESTADOS.map(e=>`<div class="tile" style="background:#15151f">${bgen(o.k,92,e[0])}<span class="mono">${e[1]}</span></div>`).join('')}</div>
+  </div>
+
+  <div class="grid g2 mt2">
+   <div class="card"><h4>Fortalezas</h4><ul class="pros">${o.pros.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+   <div class="card"><h4>Riesgos</h4><ul class="pros cons">${o.cons.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+  </div>
+ </div>
+</section>`).join('');
+
+/* ================= MESA ================= */
+document.getElementById('mesa').innerHTML=['a','d','e','f'].map(k=>{const o=CONCEPTS.find(x=>x.k===k);return `<div class="mesarow"><div class="card" style="display:flex;flex-direction:column;justify-content:center"><span class="mono">${o.letter}</span><h4 style="margin-top:6px">${o.name}</h4></div>${VAR[k].map(v=>`<div style="display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><div style="background:#131315;display:flex;align-items:center;justify-content:center;padding:18px">${vsvg(v[2],NIE,84)}</div><div style="background:#fff;display:flex;align-items:center;justify-content:center;padding:18px">${vsvg(v[2],NEG,84)}</div><div style="grid-column:1/3;background:#15151f;padding:8px 12px;font-size:12px;font-weight:700">${v[0]}</div></div>`).join('')}</div>`}).join('');
+
+/* ================= VARIANTES EN DETALLE ================= */
+const VD={
+ A1:{p:['Corte a 30°', 'Ancho del corte 6', 'Desfase ±11 (¼ R)'],c:'La referencia del concepto: dos medios círculos exactos y desfasados.',g:['Sigue leyéndose como un círculo', 'La más fácil de construir y reproducir', 'Equilibrada en cualquier formato'],l:['El movimiento es sutil', 'Hasta 24 px necesita la versión small'],s:[3, 5, 4, 3]},
+ A4:{p:['Corte a 30°', 'Ancho del corte 9', 'Desfase ±12'],c:'El mismo gesto con más aire entre las mitades.',g:['El corte no se cierra en tamaños chicos', 'Podría evitar una versión small aparte'],l:['En grande las mitades se sienten más separadas', 'Pierde algo de tensión'],s:[4, 4, 5, 3]},
+ A5:{p:['Corte a 30°, ancho 6', 'Desfase ±11', 'Puntas del corte suavizadas'],c:'Se redondean apenas las cuatro puntas que deja el corte.',g:['Más amable, sin perder la forma', 'Se acerca al carácter de BGen'],l:['Deja de ser «dos medios círculos exactos»', 'El detalle desaparece en chico'],s:[3, 4, 4, 4]},
+ D1:{p:['Bloque 84 × 84, radio 12', 'Mordida r 40', 'Pieza r 34 que sale 9 a 45°'],c:'La referencia: la pieza que faltaba, saliendo en diagonal.',g:['La historia se entiende: la pieza que encaja', 'Equilibrio entre bloque y movimiento'],l:['La punta recta de la pieza no conversa con el bloque redondeado', 'La separación es chica a 16 px'],s:[3, 4, 4, 4]},
+ D4:{p:['Bloque 84 × 84, radio 12', 'Mordida r 44', 'Pieza r 33 que sale 11'],c:'Más espacio entre el bloque y la pieza.',g:['La pieza se distingue en 16 px', 'Más sensación de salida'],l:['El bloque queda con menos cuerpo', 'La pieza puede leerse suelta'],s:[4, 3, 5, 4]},
+ D5:{p:['Bloque 84 × 84, radio 12', 'Mordida r 40', 'Pieza r 34 con punta de radio 12'],c:'La pieza toma el mismo radio que las esquinas del bloque.',g:['Más coherente: al encajar completa el bloque', 'Todas las esquinas de afuera hablan el mismo idioma'],l:['La pieza pierde algo de filo', 'Se parece un poco más a una gota'],s:[3, 5, 4, 4]},
+ E1:{p:['Cuadrado de 80, radio 14', 'Corte 6 a 30°', 'Desfase ±11'],c:'Las puntas del boceto: el cuadrado se ve con claridad.',g:['La que más se distingue de A', 'Firme y técnica'],l:['Puede leerse como una caja girada', 'La más ancha y angulosa'],s:[4, 4, 3, 4]},
+ E2:{p:['Cuadrado de 80, radio 20', 'Corte 6 a 30°', 'Desfase ±11'],c:'La referencia: el radio es un cuarto del lado.',g:['Equilibrio entre bloque y suavidad', 'Pesa lo mismo que el círculo de A'],l:['En 16 px empieza a acercarse a A'],s:[4, 4, 4, 4]},
+ E3:{p:['Cuadrado de 80, radio 28', 'Corte 6 a 30°', 'Desfase ±11'],c:'Puntas muy redondeadas: el cuadrado se ablanda.',g:['La más amable y compacta', 'Buena en avatares redondos'],l:['Se confunde con A', 'Pierde la solidez, que es su razón de ser'],s:[3, 3, 4, 2]},
+ F1:{p:['Cuadrado de 80 sin girar', 'Radio 18 en las cuatro puntas', 'Corte 6, desfase ±9'],c:'La base también se redondea y las mitades son idénticas.',g:['La más sintética de las tres', 'Se aleja un poco de la lectura de «2»'],l:['Pierde la base recta, que es lo que la define', 'Flota más que apoya'],s:[3, 3, 4, 3]},
+ F2:{p:['Cuadrado de 80 sin girar', 'Radio 18 arriba, base recta', 'Corte 6, desfase ±9'],c:'La referencia: cabeza redondeada y base plana.',g:['La más estable y apoyada', 'Se alinea con el nombre'],l:['Puede leerse como un «2»', 'Las puntas rectas contrastan con las curvas'],s:[2, 5, 4, 3]},
+ F3:{p:['Radio 18 arriba, 6 en la base', 'Corte 8', 'Desfase ±9'],c:'La base conserva el apoyo pero pierde el filo.',g:['Curvas y rectas conviven mejor', 'El corte más abierto ayuda en chico'],l:['La lectura de «2» sigue presente', 'El radio 6 no se nota por debajo de 32 px'],s:[2, 4, 4, 3]}
+};
+const VDL=['Movimiento','Solidez','Legibilidad a 16 px','Carácter propio'];
+const dots=v=>`<div class="score">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</div>`;
+document.getElementById('mesaDetail').innerHTML=['a','d','e','f'].map(k=>{const o=CONCEPTS.find(x=>x.k===k);return `
+<div style="margin-top:90px;padding-top:50px;border-top:1px solid var(--line)">
+ <span class="mono">Concepto ${o.letter}</span>
+ <h3 style="font-size:40px;margin-top:10px">${o.name}</h3>
+ <p>${o.idea}</p>
+ <div class="grid g3 mt">${VAR[k].map(v=>{const id=v[0].slice(0,2),d=VD[id];return `
+  <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
+   <div style="display:grid;grid-template-columns:1.4fr 1fr">
+    <div style="background:#131315;display:flex;align-items:center;justify-content:center;padding:30px 10px">${vsvg(v[2],NIE,150)}</div>
+    <div style="display:grid;grid-template-rows:1fr 1fr">
+     <div style="background:#fff;display:flex;align-items:center;justify-content:center">${vsvg(v[2],NEG,70)}</div>
+     <div style="background:var(--grad);display:flex;align-items:center;justify-content:center">${vsvg(v[2],NEG,70)}</div>
+    </div>
+   </div>
+   <div style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px;flex:1">
+    <div><h4 style="font-size:20px">${v[0]}</h4><p style="font-size:14px">${d.c}</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${d.p.map(x=>`<span class="tag g" style="text-transform:none;letter-spacing:0;font-weight:600">${x}</span>`).join('')}</div>
+    <div>
+     <span class="mono" style="font-size:10px">Tamaños reales</span>
+     <div style="display:flex;align-items:flex-end;gap:16px;margin-top:8px;background:#fff;border-radius:10px;padding:12px 14px">${[16,24,32,48].map(z=>vsvg(v[2],NEG,z)).join('')}<div class="blur" style="margin-left:auto">${vsvg(v[2],NEG,40)}</div></div>
+     <div style="display:flex;align-items:flex-end;gap:16px;margin-top:8px;background:#0A0A0C;border-radius:10px;padding:12px 14px;border:1px solid var(--line)">${[16,24,32,48].map(z=>vsvg(v[2],NIE,z)).join('')}<div class="blur" style="margin-left:auto">${vsvg(v[2],NIE,40)}</div></div>
+    </div>
+    <div>
+     <span class="mono" style="font-size:10px">Aplicaciones</span>
+     <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+      <div style="width:56px;height:56px;border-radius:13px;background:#0A0A0C;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center">${vsvg(v[2],NIE,36)}</div>
+      <div style="width:56px;height:56px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center">${vsvg(v[2],NEG,36)}</div>
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--indigo);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center">${vsvg(v[2],NIE,32)}</div>
+      <div style="display:flex;align-items:center;gap:7px;background:#fff;color:#222;border-radius:8px 8px 0 0;padding:7px 10px;font-size:11px;flex:1;min-width:0;white-space:nowrap;overflow:hidden">${vsvg(v[2],NEG,14)}BGenAI · Agentes</div>
+     </div>
+     <div class="lockup" style="font-size:30px;color:var(--niebla);margin-top:14px">${vsvg(v[2],NIE,34)}BGenAI</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;font-size:13px;color:var(--lavanda)">${VDL.map((l,i)=>`<span>${l}</span>${dots(d.s[i])}`).join('')}</div>
+    <div class="grid g2" style="gap:14px">
+     <div><span class="mono" style="font-size:10px;color:var(--lima)">Gana</span><ul class="pros" style="margin-top:4px">${d.g.map(x=>`<li style="font-size:13px">${x}</li>`).join('')}</ul></div>
+     <div><span class="mono" style="font-size:10px;color:#ff8a8a">Pierde</span><ul class="pros cons" style="margin-top:4px">${d.l.map(x=>`<li style="font-size:13px">${x}</li>`).join('')}</ul></div>
+    </div>
+   </div>
+  </div>`}).join('')}</div>
+ <div class="grid g3 mt">
+  <div class="tile" style="background:#e8e8ee;align-items:stretch;padding:12px 12px 0;gap:0"><div style="display:flex;gap:4px">${VAR[k].map(v=>`<div style="flex:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:8px 8px 0 0;padding:8px 9px;font-size:11px;color:#333;white-space:nowrap;overflow:hidden">${vsvg(v[2],NEG,16)}${v[0].slice(0,2)} · BGenAI</div>`).join('')}</div></div>
+  <div class="tile" style="background:#1f2c34;flex-direction:row;justify-content:space-around">${VAR[k].map(v=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:42px;height:42px;border-radius:50%;background:var(--indigo);display:flex;align-items:center;justify-content:center">${vsvg(v[2],NIE,24)}</div><span style="font-size:11px;color:#8696a0">${v[0].slice(0,2)}</span></div>`).join('')}</div>
+  <div class="tile" style="background:#0b141a;flex-direction:row;justify-content:space-around">${VAR[k].map(v=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:50px;height:50px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center">${vsvg(v[2],NEG,30)}</div><span style="font-size:11px;color:#8696a0">${v[0].slice(0,2)}</span></div>`).join('')}</div>
+ </div>
+ <p class="mono mt" style="font-size:10px">Las tres comparadas en contexto: pestaña del navegador · avatar de WhatsApp · ícono de app</p>
+</div>`}).join('');
+
+/* ================= CONTEXTO ================= */
+function setCtx(k){
+  document.querySelectorAll('#ctxTabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const isX=k==='x',IMG={niebla:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQuMjEgNy4wNCAxMTkuNTkgMTEzLjkyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJHZW5BSSIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG8wTjJSaVpHRXpOUzFrTldSa0xUUXhPRGt0T0dSall5MDRNMk5sTVRNeE5tRTNZemtBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUF0S2xnRFZHRWtib1RndjZML3ZNak1BQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRHBoT1dFeFl6UTBZeTB5TmpjMUxUUmlOVGN0WVRBME9DMWxOV0UxTkRSa05qZGxaalZzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9CNUVQaFBmY29MR04wZ29yZzZEWnJRQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdna2YrVGM5clhLNFhXUVNGUjU1WFNNdmpmRFBvZkozRnZhdmxodFRTTlNQcWtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUNvVjdvV08rZWthVWgrajJteGVxdXdBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk5BQUFBQUFBQUFBQUFBQUFBQUdSb1lYTm9XQ0FZSGpBT1dyZFgzdXBaUitrWkNIOGRQQmJLL1o2SlJ4YTE0QVRkT05IallXUnVZVzFsYm1wMWJXSm1JRzFoYm1sbVpYTjBhbVY0WTJ4MWMybHZibk9Cb21WemRHRnlkQmlvWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPalEzWkdKa1lUTTFMV1ExWkdRdE5ERTRPUzA0WkdOakxUZ3pZMlV4TXpFMllUZGpPUzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakZrWldNNU9HVmxMVFZtWlRZdE5EazBaQzA0TUdWaExXRmpabUZsWkRKaU56QTBZM0pqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ1IvNU56MnRjcmhkWkJJVkhubGRJeStOOE0raDhuY1c5cStXRzFOSTFJK3FKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ0hqbllHQ2xnSGpkQlVZWkY0VHIwT2tyYUdTQXVPTjNxbVdteTkxSnpuWHlpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnNDNCcTQwbDI4eENWOGtWOW12YjFVc0tKS2pucEFRc0FwSmkrdEppV3dtcDBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUJSYVhSVFJzUnl6b08yZjVrVThFWnIzZTZvclpNNC94NGp2VlNzOHo2L0hlU2IwVk9yZzdWbVNOdlllN2h3YmVBUldyYnY2eElXaksvQWtoOWw1ZSswPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjx0aXRsZT5CR2VuQUk8L3RpdGxlPjxwYXRoIGZpbGw9IiNFNkU2RjAiIGQ9Ik04Mi44Niw3LjMxIEw4Mi43NCw3LjI1IEw4Mi42NSw3LjIgTDgyLjYsNy4xOCBMODIuNTQsNy4xNSBMODIuNCw3LjExIEw4Mi4yOSw3LjA4IEw4Mi4yNSw3LjA3IEw4Mi4yLDcuMDYgTDgyLjA0LDcuMDUgTDgxLjkyLDcuMDQgTDQ2LjA4LDcuMDQgTDQ1LjcxLDcuMDggTDQ1LjM1LDcuMiBMNDUuMDIsNy4zOCBMMTYuMDIsMjguNDUgTDE1Ljk3LDI4LjUgTDE1LjkxLDI4LjU0IEwxNS44MiwyOC42MyBMMTUuNzQsMjguNzEgTDE1LjcxLDI4Ljc1IEwxNS42NywyOC44IEwxNS41OSwyOC45MiBMMTUuNTIsMjkuMDEgTDE1LjUsMjkuMDUgTDE1LjQ4LDI5LjA5IEwxNS40MiwyOS4yNCBMMTUuMzcsMjkuMzUgTDQuMjksNjMuNDQgTDQuMjEsNjMuODEgTDQuMjEsNjQuMTkgTDQuMjksNjQuNTYgTDE1LjM3LDk4LjY1IEwxNS40LDk4LjcxIEwxNS40Miw5OC43OCBMMTUuNDgsOTguODkgTDE1LjUyLDk4Ljk5IEwxNS41NSw5OS4wNCBMMTUuNTgsOTkuMDkgTDE1LjY3LDk5LjIgTDE1Ljc0LDk5LjI5IEwxNS43OCw5OS4zMiBMMTUuODEsOTkuMzYgTDE1LjkzLDk5LjQ3IEwxNi4wMiw5OS41NSBMNDUuMDIsMTIwLjYyIEw0NS4zNSwxMjAuOCBMNDUuNzEsMTIwLjkyIEw0Ni4wOCwxMjAuOTYgTDgxLjkyLDEyMC45NiBMODEuOTksMTIwLjk1IEw4Mi4wNiwxMjAuOTUgTDgyLjE5LDEyMC45MyBMODIuMjksMTIwLjkyIEw4Mi4zNSwxMjAuOSBMODIuNDEsMTIwLjg5IEw4Mi41NCwxMjAuODQgTDgyLjY1LDEyMC44IEw4Mi42OSwxMjAuNzggTDgyLjc0LDEyMC43NiBMODIuODcsMTIwLjY4IEw4Mi45OCwxMjAuNjIgTDExMS45OCw5OS41NSBMMTEyLjI2LDk5LjI5IEwxMTIuNDgsOTguOTkgTDExMi42Myw5OC42NSBMMTIzLjcxLDY0LjU2IEwxMjMuNzMsNjQuNDkgTDEyMy43NSw2NC40MiBMMTIzLjc3LDY0LjI5IEwxMjMuNzksNjQuMTkgTDEyMy43OSw2NC4xMyBMMTIzLjgsNjQuMDcgTDEyMy43OSw2My45MyBMMTIzLjc5LDYzLjgxIEwxMjMuNzgsNjMuNzcgTDEyMy43OCw2My43MiBMMTIzLjc0LDYzLjU2IEwxMjMuNzEsNjMuNDQgTDExMi42MywyOS4zNSBMMTEyLjQ4LDI5LjAxIEwxMTIuMjYsMjguNzEgTDExMS45OCwyOC40NSBMODIuOTgsNy4zOCBMODIuOTIsNy4zNVpNNDIuOTIsMzQuOTUgTDQyLjY0LDM1LjIxIEw0Mi40MiwzNS41MSBMNDIuMjcsMzUuODUgTDQyLjE5LDM2LjIyIEw0Mi4xOSwzNi42IEw0Mi4yNywzNi45NyBMNDkuOTMsNjAuNTQgTDUzLjg4LDcyLjcyIEwzMi44OCw3Mi43MiBMMTkuMiwzMC42IEw0Ni42NiwxMC42NCBMNzYuMzgsMTAuNjRaTTQ2LjEsMzcuMSBMODEuOTIsMTEuMDYgTDEwOS4zOSwzMS4wMiBMMTE4LjU4LDU5LjI5IEw4NS4xMSwzNC45NyBMODQuNzgsMzQuNzkgTDg0LjQyLDM0LjY3IEw4NC4wNSwzNC42MyBMODMuNjgsMzQuNjcgTDgzLjMyLDM0Ljc5IEw4Mi45OSwzNC45NyBMNjIuOTQsNDkuNTQgTDUyLjU5LDU3LjA3Wk04NC4wNSwzOC42NSBMMTE5Ljg4LDY0LjY5IEwxMDkuMzksOTYuOTggTDg1LjM0LDExNC40NSBMOTguMTMsNzUuMTEgTDk4LjIxLDc0Ljc0IEw5OC4yMSw3NC4zNiBMOTguMTMsNzMuOTkgTDk3Ljk4LDczLjY1IEw5Ny43Niw3My4zNSBMOTcuNDgsNzMuMDkgTDc3LjQyLDU4LjUyIEw2Ny4wNiw1MVpNMjkuODYsNzUuMDggTDMwLjAxLDc1LjQyIEwzMC4yMyw3NS43MiBMMzAuNTEsNzUuOTggTDMwLjg0LDc2LjE2IEwzMS4yLDc2LjI4IEwzMS41Nyw3Ni4zMiBMNTYuMzYsNzYuMzIgTDY5LjE2LDc2LjMyIEw2Mi42Nyw5Ni4yOSBMMTguMzksOTYuMjkgTDcuODksNjQgTDE3LjA4LDM1LjczWk03Ny4zMSw2Mi44OSBMOTQuMyw3NS4yNCBMODAuNjEsMTE3LjM2IEw0Ni42NiwxMTcuMzYgTDIyLjYyLDk5Ljg5IEw2My45OCw5OS44OSBMNjQuMzUsOTkuODUgTDY0LjcxLDk5LjczIEw2NS4wNCw5OS41NSBMNjUuMzIsOTkuMjkgTDY1LjU0LDk4Ljk5IEw2NS42OSw5OC42NSBMNzMuMzUsNzUuMDggTDczLjM1LDc1LjA4IEw3My4zNSw3NS4wOFpNNTcuNjcsNzIuNzIgTDUzLjc2LDYwLjY3IEw2NCw1My4yMiBMNzQuMjQsNjAuNjcgTDcwLjMzLDcyLjcyWiIvPjwvc3ZnPgo=',negro:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQuMjEgNy4wNCAxMTkuNTkgMTEzLjkyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJHZW5BSSIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG93TnpKalkyWXpZUzFrTUdVeExUUTVOekV0WVRJMU15MWpObUUwT0Rkak1XWXdZVGdBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YU4yTGo3V2JYRlZDTkhmcFF0WnQ2RFlBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG8wTW1FMll6QXdZeTB6TW1RNExUUm1PREF0T0RRMk1TMHdNV05tTlRFd1ptWTBOVGxzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm94enprQThoZlhtd3NwT3JSeE1ZSzJ3QUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnZ1haNDVwL1NvTnFsRjhjaFJBK0YyVlVjSTBWZDR4c3VCUUNDSjdHT2FLaWtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUFmaFd2RHVuSTYyUkd4VFFVMUkyWWNBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk5BQUFBQUFBQUFBQUFBQUFBQUdSb1lYTm9XQ0NNblppQ0ZnTnAzcHp3ODE2Ukg0Yk1LMTZOWGs0aktVd3BQamJ5NjVWZjBXUnVZVzFsYm1wMWJXSm1JRzFoYm1sbVpYTjBhbVY0WTJ4MWMybHZibk9Cb21WemRHRnlkQmlvWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPakEzTW1OalpqTmhMV1F3WlRFdE5EazNNUzFoTWpVekxXTTJZVFE0TjJNeFpqQmhPQzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPbUZqWldVM09XTmxMVGhtTURFdE5HUm1aQzFpWVRBMExURm1abUZpT0daallXVmlaSEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ0JkbmptbjlLZzJxVVh4eUZFRDRYWlZSd2pSVjNqR3k0RkFJSW5zWTVvcUtKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ2Z3VFBQZUZ5eWZrYTl4UlA5TmY4L3o1emFQQ2hXandCOEpuVVN0aU5WdEtpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnYTVsK29Vakc4Y3IyWldTUUtzT1AzVGlXbnVta215SjZ4WGl6M24rUkl4SjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUh2MENhZFpTT1l1RUtmN01JMDhIVGU4L3g0eXkwbWlvd2E3WE0rME1MQ1ZVM1Q1b2xjWDIyS01ia1Zxcm4rcHdlNUw4QmpxWTlITitUK1pML2hiSjBFPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjx0aXRsZT5CR2VuQUk8L3RpdGxlPjxwYXRoIGZpbGw9IiMwQTBBMEMiIGQ9Ik04Mi44Niw3LjMxIEw4Mi43NCw3LjI1IEw4Mi42NSw3LjIgTDgyLjYsNy4xOCBMODIuNTQsNy4xNSBMODIuNCw3LjExIEw4Mi4yOSw3LjA4IEw4Mi4yNSw3LjA3IEw4Mi4yLDcuMDYgTDgyLjA0LDcuMDUgTDgxLjkyLDcuMDQgTDQ2LjA4LDcuMDQgTDQ1LjcxLDcuMDggTDQ1LjM1LDcuMiBMNDUuMDIsNy4zOCBMMTYuMDIsMjguNDUgTDE1Ljk3LDI4LjUgTDE1LjkxLDI4LjU0IEwxNS44MiwyOC42MyBMMTUuNzQsMjguNzEgTDE1LjcxLDI4Ljc1IEwxNS42NywyOC44IEwxNS41OSwyOC45MiBMMTUuNTIsMjkuMDEgTDE1LjUsMjkuMDUgTDE1LjQ4LDI5LjA5IEwxNS40MiwyOS4yNCBMMTUuMzcsMjkuMzUgTDQuMjksNjMuNDQgTDQuMjEsNjMuODEgTDQuMjEsNjQuMTkgTDQuMjksNjQuNTYgTDE1LjM3LDk4LjY1IEwxNS40LDk4LjcxIEwxNS40Miw5OC43OCBMMTUuNDgsOTguODkgTDE1LjUyLDk4Ljk5IEwxNS41NSw5OS4wNCBMMTUuNTgsOTkuMDkgTDE1LjY3LDk5LjIgTDE1Ljc0LDk5LjI5IEwxNS43OCw5OS4zMiBMMTUuODEsOTkuMzYgTDE1LjkzLDk5LjQ3IEwxNi4wMiw5OS41NSBMNDUuMDIsMTIwLjYyIEw0NS4zNSwxMjAuOCBMNDUuNzEsMTIwLjkyIEw0Ni4wOCwxMjAuOTYgTDgxLjkyLDEyMC45NiBMODEuOTksMTIwLjk1IEw4Mi4wNiwxMjAuOTUgTDgyLjE5LDEyMC45MyBMODIuMjksMTIwLjkyIEw4Mi4zNSwxMjAuOSBMODIuNDEsMTIwLjg5IEw4Mi41NCwxMjAuODQgTDgyLjY1LDEyMC44IEw4Mi42OSwxMjAuNzggTDgyLjc0LDEyMC43NiBMODIuODcsMTIwLjY4IEw4Mi45OCwxMjAuNjIgTDExMS45OCw5OS41NSBMMTEyLjI2LDk5LjI5IEwxMTIuNDgsOTguOTkgTDExMi42Myw5OC42NSBMMTIzLjcxLDY0LjU2IEwxMjMuNzMsNjQuNDkgTDEyMy43NSw2NC40MiBMMTIzLjc3LDY0LjI5IEwxMjMuNzksNjQuMTkgTDEyMy43OSw2NC4xMyBMMTIzLjgsNjQuMDcgTDEyMy43OSw2My45MyBMMTIzLjc5LDYzLjgxIEwxMjMuNzgsNjMuNzcgTDEyMy43OCw2My43MiBMMTIzLjc0LDYzLjU2IEwxMjMuNzEsNjMuNDQgTDExMi42MywyOS4zNSBMMTEyLjQ4LDI5LjAxIEwxMTIuMjYsMjguNzEgTDExMS45OCwyOC40NSBMODIuOTgsNy4zOCBMODIuOTIsNy4zNVpNNDIuOTIsMzQuOTUgTDQyLjY0LDM1LjIxIEw0Mi40MiwzNS41MSBMNDIuMjcsMzUuODUgTDQyLjE5LDM2LjIyIEw0Mi4xOSwzNi42IEw0Mi4yNywzNi45NyBMNDkuOTMsNjAuNTQgTDUzLjg4LDcyLjcyIEwzMi44OCw3Mi43MiBMMTkuMiwzMC42IEw0Ni42NiwxMC42NCBMNzYuMzgsMTAuNjRaTTQ2LjEsMzcuMSBMODEuOTIsMTEuMDYgTDEwOS4zOSwzMS4wMiBMMTE4LjU4LDU5LjI5IEw4NS4xMSwzNC45NyBMODQuNzgsMzQuNzkgTDg0LjQyLDM0LjY3IEw4NC4wNSwzNC42MyBMODMuNjgsMzQuNjcgTDgzLjMyLDM0Ljc5IEw4Mi45OSwzNC45NyBMNjIuOTQsNDkuNTQgTDUyLjU5LDU3LjA3Wk04NC4wNSwzOC42NSBMMTE5Ljg4LDY0LjY5IEwxMDkuMzksOTYuOTggTDg1LjM0LDExNC40NSBMOTguMTMsNzUuMTEgTDk4LjIxLDc0Ljc0IEw5OC4yMSw3NC4zNiBMOTguMTMsNzMuOTkgTDk3Ljk4LDczLjY1IEw5Ny43Niw3My4zNSBMOTcuNDgsNzMuMDkgTDc3LjQyLDU4LjUyIEw2Ny4wNiw1MVpNMjkuODYsNzUuMDggTDMwLjAxLDc1LjQyIEwzMC4yMyw3NS43MiBMMzAuNTEsNzUuOTggTDMwLjg0LDc2LjE2IEwzMS4yLDc2LjI4IEwzMS41Nyw3Ni4zMiBMNTYuMzYsNzYuMzIgTDY5LjE2LDc2LjMyIEw2Mi42Nyw5Ni4yOSBMMTguMzksOTYuMjkgTDcuODksNjQgTDE3LjA4LDM1LjczWk03Ny4zMSw2Mi44OSBMOTQuMyw3NS4yNCBMODAuNjEsMTE3LjM2IEw0Ni42NiwxMTcuMzYgTDIyLjYyLDk5Ljg5IEw2My45OCw5OS44OSBMNjQuMzUsOTkuODUgTDY0LjcxLDk5LjczIEw2NS4wNCw5OS41NSBMNjUuMzIsOTkuMjkgTDY1LjU0LDk4Ljk5IEw2NS42OSw5OC42NSBMNzMuMzUsNzUuMDggTDczLjM1LDc1LjA4IEw3My4zNSw3NS4wOFpNNTcuNjcsNzIuNzIgTDUzLjc2LDYwLjY3IEw2NCw1My4yMiBMNzQuMjQsNjAuNjcgTDcwLjMzLDcyLjcyWiIvPjwvc3ZnPgo='};
+  const cur=(c,z)=>isX?`<img src="${c==='#0A0A0C'?IMG.negro:IMG.niebla}" width="${z}" height="${z}" alt="">`:svg(k,c,z);
+  document.querySelectorAll('.ctx-s').forEach(e=>e.innerHTML=cur(e.dataset.c,+e.dataset.z));
+  document.querySelectorAll('.ctx-sig').forEach(e=>e.innerHTML=isX?cur(NIE,+e.dataset.z):sig(k,+e.dataset.z));
+  document.querySelector('.ctx-lock').innerHTML=(isX?cur(NIE,18):sig(k,24))+'BGenAI';
+  document.getElementById('phoneIcon').innerHTML=isX?`<img src="${IMG.niebla}" width="30" alt="">`:sig(k,36);
+}
+document.querySelectorAll('#ctxTabs button').forEach(b=>b.onclick=()=>setCtx(b.dataset.k));
+setCtx('a');
+
+/* ================= MATRIZ ================= */
+const CRIT=[['Distintividad en la categoría',20,[5,4,4,3]],['Memoria y pregnancia',15,[5,4,4,3]],['Relación con el producto',20,[4,4,4,3]],['Escalabilidad (16 px, una tinta)',15,[5,5,4,4]],['Versatilidad (motion, aplicaciones, BGen)',10,[5,4,4,3]],['Bajo riesgo de confusión y registro',10,[4,3,4,2]],['Seriedad para empresas',10,[5,5,5,5]]];
+const tot=[0,1,2,3].map(i=>CRIT.reduce((s,c)=>s+c[1]*c[2][i],0)/100);
+const best=Math.max(...tot);
+const sc=v=>`<div class="score" style="justify-content:center">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</div>`;
+document.getElementById('matrix').innerHTML=`<tr><th>Criterio</th><th>Peso</th>${CONCEPTS.map(o=>`<th><div style="display:flex;flex-direction:column;align-items:center;gap:8px">${sig(o.k,34)}${o.letter} · ${o.name}</div></th>`).join('')}</tr>`+
+ CRIT.map(c=>`<tr><td>${c[0]}</td><td>${c[1]} %</td>${c[2].map(v=>`<td>${sc(v)}</td>`).join('')}</tr>`).join('')+
+ `<tr class="tot"><td>Puntaje ponderado</td><td></td>${tot.map(t=>`<td>${t.toFixed(2).replace('.',',')}</td>`).join('')}</tr>`;
+
+/* ================= BGEN ================= */
+document.getElementById('bgenAll').innerHTML=CONCEPTS.map(o=>`<div class="card" style="text-align:center"><div style="display:flex;justify-content:center;background:#0A0A0C;border-radius:12px;padding:14px">${bgen(o.k,170,'normal','vivo')}</div><h4 class="mt">${o.letter} · ${o.name}</h4><div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px">${svg(o.k,NIE,44)}<span style="font-size:13px;color:var(--lavanda)">Su logo</span></div></div>`).join('');
+document.getElementById('bgenChat').innerHTML=CONCEPTS.map(o=>`<div class="wa" style="min-height:0;padding-bottom:12px"><div class="hd"><div class="av">${svg(o.k,NIE,26)}</div><div style="font-weight:600;font-size:14px;color:#e9edef">BGenAI</div></div><div class="msg out">Mandale la propuesta al cliente.</div>${[['ejecutando','La estoy enviando.'],['listo','Listo, ya la recibió.']].map(m=>`<div style="display:flex;align-items:center;gap:8px;margin:12px 14px"><div class="av" style="background:#0A0A0C;flex:none">${bgen(o.k,34,m[0])}</div><div class="msg in" style="margin:0">${m[1]}</div></div>`).join('')}</div>`).join('');
+
+/* símbolos sueltos */
+document.querySelectorAll('.sym[data-s]').forEach(e=>e.innerHTML=e.dataset.v==='duo'?sig(e.dataset.s,+e.dataset.z||48):svg(e.dataset.s,e.dataset.c||NIE,+e.dataset.z||48));
+document.querySelectorAll('.pic-x').forEach(e=>e.innerHTML=pic(e.dataset.p,e.dataset.c||'#9898B8',+e.dataset.z||28));
+</script>
+</body>
+</html>
